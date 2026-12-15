@@ -317,7 +317,7 @@ class H3WanGuidance:
                     {
                         "forceInput": True,
                         "tooltip": "Supply the H3 prompt body with any shot labels and cut times. "
-                        "The node adds the picture alignment line for the enabled images.",
+                        "Turn off auto_picture_alignment to pass a complete prompt through unchanged.",
                     },
                 ),
                 "width": ("INT", {"forceInput": True, "min": 32}),
@@ -338,7 +338,19 @@ class H3WanGuidance:
                         "For Phase, match duration and aspect ratio. Motion is independent of the images.",
                     },
                 ),
-            }
+            },
+            "optional": {
+                "auto_picture_alignment": (
+                    "BOOLEAN",
+                    {
+                        "default": True,
+                        "label_on": "On",
+                        "label_off": "Off",
+                        "tooltip": "On adds the picture alignment line for the enabled images. "
+                        "Off sends your prompt unchanged and keeps the selected images and motion guidance.",
+                    },
+                ),
+            },
         }
 
     def build(
@@ -355,6 +367,7 @@ class H3WanGuidance:
         opening_adherence,
         closing_adherence,
         motion,
+        auto_picture_alignment=True,
     ):
         if not isinstance(references, References):
             raise ValueError("Use the references output from WanH3 Reference Preparation.")
@@ -384,7 +397,8 @@ class H3WanGuidance:
         for img, mode in ((a, first), (b, last)):
             if mode != "No reference":
                 _rgb(img, "the prepared reference", 1)
-        prompt = _aligned_prompt(prompt, a is not None, b is not None, length)
+        if auto_picture_alignment:
+            prompt = _aligned_prompt(prompt, a is not None, b is not None, length)
         positive, latent = _encode(clip, vae, prompt, width, height, length, a, b)
         if conditioning.frame_count(latent) != length:
             raise ValueError("The H3 encoder returned a different frame count. Check the H3 frame grid.")

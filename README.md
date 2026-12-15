@@ -39,7 +39,7 @@ Model weights are separate. Select the filenames you have installed in each load
 
 ### First run
 
-1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Wan Guidance adds the picture alignment line automatically.
+1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Leave **auto_picture_alignment** on for the examples.
 2. In the gold **02** group, start with a **Finished window** opening, **One low step** closing, **Semantic only** at both ends and **H3 pace**. Queue the workflow.
 3. Compare the silent draft, the two prepared pictures and the H3 video with sound. The samples save both videos under `output/WanH3`. The draft preview shows the high expert's estimate, before any finishing.
 4. To match the opening more closely, change only **Opening adherence** to **Native** and queue again. ComfyUI can reuse the prepared references while they remain cached.
@@ -69,9 +69,12 @@ The **finish_report** output shows how many steps ran and which sigmas were used
 
 ### Prompt placement
 
-Pass the H3 prompt body without a picture alignment line. With images enabled, Wan Guidance puts the [MiniMax base guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) instruction on the first line, leaves one blank line, then appends your input unchanged. It selects the opening-only, closing-only or two-image format from the images H3 receives. With both images disabled, it passes the input through unchanged.
+Use **auto_picture_alignment** below **Motion** on **WanH3 Wan Guidance**.
 
-Write shot labels and cut times in your input. Begin with `[Shot 1]` and give later cuts a time such as `[Shot 2] At 00:03.500,`. The closing image uses the last `[Shot N]` marker in the visual description, defaulting to Shot 1. The alignment line uses the full duration in decimal seconds, so a 124-frame clip at 24 fps ends at 5.17 seconds.
+- **On** (default) — Supply the H3 prompt body. Wan Guidance adds the [MiniMax base guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) alignment line for the enabled pictures, followed by one blank line and your input. With both pictures disabled, your input passes through unchanged.
+- **Off** — Supply your complete H3 prompt, including any alignment line. The node passes the exact string to H3, preserving line breaks and spacing. The selected pictures, anchor safeguards and motion guidance still apply. If you change the pictures or duration, update any manual alignment line to match.
+
+With automatic alignment on, write shot labels and cut times in your input. Begin with `[Shot 1]` and give later cuts a time such as `[Shot 2] At 00:03.500,`. The closing image uses the last `[Shot N]` marker in the visual description, defaulting to Shot 1. The alignment line uses the full duration in decimal seconds, so a 124-frame clip at 24 fps ends at 5.17 seconds.
 
 ### Motion, duration and resolution
 
@@ -103,7 +106,7 @@ The selectable sample uses `lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf
 ## Add WanH3 to your own workflow
 
 1. Connect the Wan high sampler's **output** to **handoff**. Decode its **denoised_output** with the Wan VAE and feed that full image batch to **draft**. Connect the Wan VAE, low guider, low sampler and complete low sigmas to **WanH3 Reference Preparation**.
-2. Connect **references** to **WanH3 Wan Guidance**. Add the H3 text encoder, video VAE, prompt body, dimensions, frame count, sampler and sigmas. The node calls the native H3 image-to-video encoder internally.
+2. Connect **references** to **WanH3 Wan Guidance**. Add the H3 text encoder, video VAE, prompt, dimensions, frame count, sampler and sigmas. The node calls the native H3 image-to-video encoder internally.
 3. Send **positive** to H3's BasicGuider. Connect **av_latent** and **sampler** to SamplerCustomAdvanced. Share the same H3 sigmas between guidance and sampling. Use H3's own noise seed, then decode the sampled video and audio separately.
 
 ## Development

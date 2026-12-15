@@ -13,7 +13,7 @@ GUIDE = "YAWH3WanGuidanceV20"
 WIRE = "YAW_WAN_REFERENCES_V20"
 DEFAULTS = {
     PREPARE: ["Finished window", "One low step"],
-    GUIDE: ["Semantic only", "Semantic only", "H3 pace"],
+    GUIDE: ["Semantic only", "Semantic only", "H3 pace", True],
 }
 
 
@@ -42,9 +42,18 @@ class PackageTests(unittest.TestCase):
         )
         self.assertEqual(classes[PREPARE].RETURN_TYPES[0], WIRE)
         self.assertEqual(classes[GUIDE].INPUT_TYPES()["required"]["references"][0], WIRE)
+        toggle = classes[GUIDE].INPUT_TYPES()["optional"]["auto_picture_alignment"]
+        self.assertEqual(toggle[0], "BOOLEAN")
+        self.assertIs(toggle[1]["default"], True)
         for key, cls in classes.items():
-            inputs = cls.INPUT_TYPES()["required"].values()
-            self.assertEqual([s[1]["default"] for s in inputs if isinstance(s[0], list)], DEFAULTS[key])
+            schema = cls.INPUT_TYPES()
+            inputs = {**schema["required"], **schema.get("optional", {})}
+            defaults = [
+                opts["default"]
+                for kind, opts in inputs.values()
+                if isinstance(kind, list) or kind == "BOOLEAN"
+            ]
+            self.assertEqual(defaults, DEFAULTS[key])
         self.assertTrue((ROOT / package.WEB_DIRECTORY / "guidance.js").is_file())
 
     def test_published_workflows(self):

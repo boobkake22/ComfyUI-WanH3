@@ -2164,7 +2164,7 @@
     {
       "id": 48,
       "type": "StringFormat",
-      "title": "H3   /   Prompt body   ·   Picture timing added automatically",
+      "title": "H3   /   Prompt body   ·   Picture alignment on by default",
       "pos": [
         505,
         555
@@ -2401,7 +2401,7 @@
       "type": "BasicScheduler",
       "pos": [
         1540,
-        787
+        811
       ],
       "size": [
         470,
@@ -2447,7 +2447,7 @@
       "type": "KSamplerSelect",
       "pos": [
         1540,
-        992
+        1016
       ],
       "size": [
         470,
@@ -2488,7 +2488,7 @@
       ],
       "size": [
         470,
-        317
+        341
       ],
       "flags": {},
       "order": 51,
@@ -2579,7 +2579,8 @@
       "widgets_values": [
         "Semantic only",
         "Semantic only",
-        "H3 pace"
+        "H3 pace",
+        true
       ],
       "color": "#23443d",
       "bgcolor": "#30574d"
@@ -2953,7 +2954,7 @@
       "title": "Only finished windows can anchor",
       "pos": [
         1540,
-        472
+        496
       ],
       "size": [
         470,
@@ -3088,7 +3089,7 @@
       "title": "H3   /   Base FL2VA",
       "pos": [
         1540,
-        1127
+        1151
       ],
       "size": [
         470,

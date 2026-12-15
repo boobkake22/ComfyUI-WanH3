@@ -203,6 +203,53 @@ class GuidanceTests(unittest.TestCase):
                 self.build(opening_adherence=opening, closing_adherence=closing, length=120)
                 self.assertEqual(self.prompt, f"{header}\n\n{BODY}" if header else BODY)
 
+    def test_auto_alignment_defaults_to_on_for_older_workflows(self):
+        self.build()
+        original = self.prompt
+        self.assertTrue(original.startswith("How the reference pictures align"))
+        self.build(auto_picture_alignment=True)
+        self.assertEqual(self.prompt, original)
+
+    def test_manual_prompt_passes_through_with_the_selected_images(self):
+        # Preserve a caller-supplied header, whitespace, cut times and dialogue verbatim.
+        prompt = (
+            "  Custom picture alignment.\r\n\r\n"
+            "integrated_multimodal_description: [Shot 1] A table. "
+            "[Shot 2] At 00:03.500, she says <d>[English] Café?</d>  \n"
+        )
+        for opening, closing in product(("No reference", "Native"), repeat=2):
+            with self.subTest(opening=opening, closing=closing):
+                rows, sampler, _ = self.build(
+                    prompt=prompt,
+                    opening_adherence=opening,
+                    closing_adherence=closing,
+                    auto_picture_alignment=False,
+                )
+                self.assertEqual(self.prompt, prompt)
+                self.assertIs(sampler, self.euler)
+                expected = tuple(i for i, mode in zip((0, 123), (opening, closing)) if mode == "Native")
+                tokens, meta = rows[0]
+                self.assertEqual(tokens, expected)
+                self.assertEqual(
+                    tuple(k["resolved_frame_index"] for k in meta.get("minimax_keyframes", ())), expected
+                )
+
+    @patch.object(nodes.logging, "warning")
+    def test_manual_prompt_preserves_phase_and_unfinished_anchor_guard(self, warning):
+        rows, sampler, _ = self.build(
+            references=self.refs._replace(opening_finish="High estimate"),
+            opening_adherence="Native",
+            closing_adherence="Partial",
+            motion="Phase",
+            auto_picture_alignment=False,
+        )
+        self.assertEqual(self.prompt, BODY)
+        self.assertIsNot(sampler, self.euler)
+        warning.assert_called_once()
+        self.assertEqual(rows[0][0], (0, 123))
+        self.assertEqual([k["resolved_frame_index"] for k in rows[0][1]["minimax_keyframes"]], [123])
+        self.assertNotIn("minimax_keyframes", rows[1][1])
+
     def test_final_shot_comes_from_the_visual_timeline(self):
         body = (
             "integrated_multimodal_description: [Shot 1] Two actors wait. "
