@@ -2,6 +2,8 @@ name: Publish to Comfy Registry
 
 on:
   workflow_dispatch:
+  push:
+    tags: [v0.20.0]
 
 permissions:
   contents: read
@@ -12,7 +14,10 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main' && github.repository == 'boobkake22/ComfyUI-WanH3'
+    if: >-
+      github.repository == 'boobkake22/ComfyUI-WanH3' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'push' && github.event.created && github.ref == 'refs/tags/v0.20.0'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
