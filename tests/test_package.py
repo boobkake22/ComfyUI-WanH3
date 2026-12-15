@@ -1,0 +1,108 @@
+"""Check the ComfyUI entry point and the two published workflow examples."""
+
+import importlib.util
+import json
+import sys
+import unittest
+from pathlib import Path
+from uuid import uuid4
+
+ROOT = Path(__file__).resolve().parents[1]
+PREPARE = "YAWWanReferencePreparationV20"
+GUIDE = "YAWH3WanGuidanceV20"
+WIRE = "YAW_WAN_REFERENCES_V20"
+DEFAULTS = {
+    PREPARE: ["Finished window", "One low step"],
+    GUIDE: ["Semantic only", "Semantic only", "H3 pace"],
+}
+
+
+class PackageTests(unittest.TestCase):
+    def test_comfyui_entry_point(self):
+        # ComfyUI assigns a package name before loading the root __init__.py.
+        name = f"ComfyUI-WanH3_{uuid4().hex}"
+        spec = importlib.util.spec_from_file_location(name, ROOT / "__init__.py")
+        package = importlib.util.module_from_spec(spec)
+        sys.modules[name] = package
+        try:
+            spec.loader.exec_module(package)
+        finally:
+            for key in list(sys.modules):
+                if key == name or key.startswith(name + "."):
+                    sys.modules.pop(key)
+
+        classes = package.NODE_CLASS_MAPPINGS
+        self.assertEqual(set(classes), {PREPARE, GUIDE})
+        self.assertEqual(
+            package.NODE_DISPLAY_NAME_MAPPINGS,
+            {
+                PREPARE: "WanH3 Reference Preparation",
+                GUIDE: "WanH3 Wan Guidance",
+            },
+        )
+        self.assertEqual(classes[PREPARE].RETURN_TYPES[0], WIRE)
+        self.assertEqual(classes[GUIDE].INPUT_TYPES()["required"]["references"][0], WIRE)
+        for key, cls in classes.items():
+            inputs = cls.INPUT_TYPES()["required"].values()
+            self.assertEqual([s[1]["default"] for s in inputs if isinstance(s[0], list)], DEFAULTS[key])
+        self.assertTrue((ROOT / package.WEB_DIRECTORY / "guidance.js").is_file())
+
+    def test_published_workflows(self):
+        for filename in ("WanH3_Sample.json", "WanH3_Sample_Base.json"):
+            with self.subTest(workflow=filename):
+                self.check_graph(json.loads((ROOT / "examples" / filename).read_text(encoding="utf-8")))
+
+    def check_graph(self, graph):
+        nodes = {n["id"]: n for n in graph["nodes"]}
+        self.assertEqual(len(nodes), len(graph["nodes"]))
+        custom = [
+            n for n in nodes.values() if n["type"] != "Note" and n["properties"].get("cnr_id") != "comfy-core"
+        ]
+        self.assertCountEqual([n["type"] for n in custom], [PREPARE, GUIDE])
+        for n in custom:
+            self.assertEqual(n["mode"], 0)
+            self.assertEqual(n["widgets_values"], DEFAULTS[n["type"]])
+
+        # Both socket lists must agree with the central link table in both directions.
+        incoming, outgoing, source = [], [], {}
+        for link, src, port, dst, slot, wire in graph["links"]:
+            output = nodes[src]["outputs"][port]
+            socket = nodes[dst]["inputs"][slot]
+            self.assertEqual(wire, output["type"])
+            self.assertTrue(socket["type"] == "*" or wire in socket["type"].split(","))
+            incoming.append((link, dst, slot))
+            outgoing.append((link, src, port))
+            source[dst, socket["name"]] = (src, port)
+        self.assertEqual(len({link for link, _, _ in incoming}), len(incoming))
+        self.assertCountEqual(
+            incoming,
+            [
+                (s["link"], i, j)
+                for i, n in nodes.items()
+                for j, s in enumerate(n["inputs"])
+                if s["link"] is not None
+            ],
+        )
+        self.assertCountEqual(
+            outgoing,
+            [
+                (link, i, j)
+                for i, n in nodes.items()
+                for j, s in enumerate(n["outputs"])
+                for link in s["links"] or []
+            ],
+        )
+
+        ids = {n["type"]: n["id"] for n in custom}
+        guide = ids[GUIDE]
+        self.assertEqual(source[guide, "references"], (ids[PREPARE], 0))
+        self.assertEqual(nodes[ids[PREPARE]]["outputs"][0]["type"], WIRE)
+        (h3,) = [
+            i
+            for i, n in nodes.items()
+            if n["type"] == "SamplerCustomAdvanced" and source[i, "sampler"] == (guide, 2)
+        ]
+        self.assertEqual(source[h3, "latent_image"], (guide, 1))
+        self.assertEqual(source[h3, "sigmas"], source[guide, "sigmas"])
+        guider, _ = source[h3, "guider"]
+        self.assertEqual(source[guider, "conditioning"], (guide, 0))

@@ -1,0 +1,24 @@
+[project]
+name = "comfyui-wanh3"
+version = "0.20.0"
+description = "Prepare opening and closing images from a Wan 2.2 draft and guide MiniMax H3 FL2VA video and audio generation in ComfyUI."
+authors = [{ name = "boobkake22" }]
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch"]
+
+[project.urls]
+Repository = "https://github.com/boobkake22/ComfyUI-WanH3"
+"Bug Tracker" = "https://github.com/boobkake22/ComfyUI-WanH3/issues"
+
+[tool.comfy]
+PublisherId = "boobkake22"
+DisplayName = "WanH3"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
