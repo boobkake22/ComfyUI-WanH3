@@ -1,6 +1,7 @@
 """Wan 2.2 T2V → MiniMax H3 FL2VA. Two creative controls for Wan, three for H3."""
 
 import logging
+import re
 from typing import NamedTuple
 
 import torch
@@ -234,20 +235,41 @@ def _encode(clip, vae, prompt, width, height, length, first_frame, last_frame):
     )
 
 
+def _final_shot(prompt):
+    """Read the last visual shot marker without editing the body sent to H3."""
+    # Dialogue and sound notes may refer to other shots.
+    visual = re.sub(r"<d>.*?</d>", "", prompt, flags=re.IGNORECASE | re.DOTALL)
+    visual = re.split(
+        r"\b(?:overall_soundscape|non_diegetic_music)\s*:", visual, maxsplit=1, flags=re.IGNORECASE
+    )[0]
+    shots = re.findall(r"\[Shot\s+([1-9][0-9]*)\]", visual, re.IGNORECASE)
+    return shots[-1] if shots else "1"
+
+
 def _aligned_prompt(prompt, first, last, length):
-    # The native encoder numbers supplied images in order, even for closing-only.
-    times = []
-    if first:
-        times.append(0.0)
-    if last:
-        times.append(length / 24)
-    if not times:
+    """MiniMax H3 base guide §2.1 uses a distinct first line for each picture layout."""
+    if not first and not last:
         return prompt
-    header = " ".join(
-        f"Picture {i} (from Shot 1) aligns with the {t:.2f}-second mark of the target video."
-        for i, t in enumerate(times, 1)
-    )
-    return f"How the reference pictures align with the target video — {header}\n\n{prompt}"
+    if not last:
+        header = (
+            "For the target video, at 0.00 seconds into the target video, "
+            "<Picture 1> (from [Shot 1]) is fully referenced."
+        )
+    else:
+        # The closing time is the aligned video duration, not the last frame's timestamp.
+        shot = _final_shot(prompt)
+        if first:
+            pictures = (
+                "Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; "
+                f"Picture 2 (from Shot {shot})"
+            )
+        else:
+            pictures = f"<Picture 1> (from [Shot {shot}])"
+        header = (
+            f"How the reference pictures align with the target video — {pictures} "
+            f"aligns with the {length / 24:.2f}-second mark of the target video."
+        )
+    return f"{header}\n\n{prompt}"
 
 
 def _resolve(side, finish, requested, warnings):
@@ -294,7 +316,8 @@ class H3WanGuidance:
                     "STRING",
                     {
                         "forceInput": True,
-                        "tooltip": "H3 prompt body. Picture numbering and times are added here.",
+                        "tooltip": "Supply the H3 prompt body with any shot labels and cut times. "
+                        "The node adds the picture alignment line for the enabled images.",
                     },
                 ),
                 "width": ("INT", {"forceInput": True, "min": 32}),

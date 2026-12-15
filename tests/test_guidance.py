@@ -180,20 +180,53 @@ class GuidanceTests(unittest.TestCase):
                         )
         self.assertEqual(self.encoder.call_count, 144)
 
-    def test_alignment_uses_only_present_images_and_keeps_body(self):
-        for opening, closing in product(("No reference", "Semantic only"), repeat=2):
+    def test_alignment_uses_the_base_guide_template_for_each_image_combination(self):
+        # Compare the actual string passed to the native H3 encoder, including punctuation.
+        headers = {
+            ("No reference", "No reference"): "",
+            ("Semantic only", "No reference"): (
+                "For the target video, at 0.00 seconds into the target video, "
+                "<Picture 1> (from [Shot 1]) is fully referenced."
+            ),
+            ("No reference", "Semantic only"): (
+                "How the reference pictures align with the target video — "
+                "<Picture 1> (from [Shot 1]) aligns with the 5.17-second mark of the target video."
+            ),
+            ("Semantic only", "Semantic only"): (
+                "How the reference pictures align with the target video — "
+                "Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; "
+                "Picture 2 (from Shot 1) aligns with the 5.17-second mark of the target video."
+            ),
+        }
+        for (opening, closing), header in headers.items():
             with self.subTest(opening=opening, closing=closing):
-                self.build(opening_adherence=opening, closing_adherence=closing)
-                self.assertTrue(self.prompt.endswith(BODY))
-                header = self.prompt.split(BODY)[0]
-                times = [t for t, mode in zip(("0.00", "5.17"), (opening, closing)) if mode != "No reference"]
-                self.assertEqual(header.count("Picture "), len(times))
-                for number, time in enumerate(times, 1):
-                    self.assertIn(
-                        f"Picture {number} (from Shot 1) aligns with the {time}-second mark", header
-                    )
-                if not times:
-                    self.assertEqual(self.prompt, BODY)
+                self.build(opening_adherence=opening, closing_adherence=closing, length=120)
+                self.assertEqual(self.prompt, f"{header}\n\n{BODY}" if header else BODY)
+
+    def test_final_shot_comes_from_the_visual_timeline(self):
+        body = (
+            "integrated_multimodal_description: [Shot 1] Two actors wait. "
+            "[Shot 2] At 00:02.100, the camera cuts to a slate.\n"
+            "[Shot 3] At 00:03.500, the camera cuts to an actor saying "
+            "<d>[English] Is this [Shot 7]?</d>\n\n"
+            "overall_soundscape: The clatter from [Shot 2] fades.\n\n"
+            "non_diegetic_music: A reprise of [Shot 1]."
+        )
+        for opening, label in (
+            ("No reference", "<Picture 1> (from [Shot 3])"),
+            ("Native", "Picture 2 (from Shot 3)"),
+        ):
+            with self.subTest(opening=opening):
+                self.build(prompt=body, opening_adherence=opening, closing_adherence="Partial")
+                header, encoded_body = self.prompt.split("\n\n", 1)
+                self.assertTrue(
+                    header.endswith(f"{label} aligns with the 5.17-second mark of the target video.")
+                )
+                self.assertEqual(encoded_body, body)
+
+    def test_unstructured_prompt_defaults_to_one_shot(self):
+        self.build(prompt="A dancer turns.", opening_adherence="No reference")
+        self.assertIn("<Picture 1> (from [Shot 1])", self.prompt)
 
     def test_lone_closing_at_fifteen_seconds(self):
         self.av = joint_latent(torch.empty(1, 24, 107, 16, 28), torch.empty(1, 32, 2, 603))

@@ -39,7 +39,7 @@ Model weights are separate. Select the filenames you have installed in each load
 
 ### First run
 
-1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. The guidance node adds picture numbers and timestamps automatically.
+1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Wan Guidance adds the picture alignment line automatically.
 2. In the gold **02** group, start with a **Finished window** opening, **One low step** closing, **Semantic only** at both ends and **H3 pace**. Queue the workflow.
 3. Compare the silent draft, the two prepared pictures and the H3 video with sound. The samples save both videos under `output/WanH3`. The draft preview shows the high expert's estimate, before any finishing.
 4. To match the opening more closely, change only **Opening adherence** to **Native** and queue again. ComfyUI can reuse the prepared references while they remain cached.
@@ -66,6 +66,12 @@ The **finish_report** output shows how many steps ran and which sigmas were used
 | Native | Keep visual context and the image latent throughout sampling. |
 
 **Only a Finished window can be anchored.** Asking for Partial or Native on an unfinished picture applies Semantic only at that end. The node warns you and shows the applied choices in **effective_settings**. The other end stays independent. The check uses sampling history. A finished picture can still contain blur or visual errors.
+
+### Prompt placement
+
+Pass the H3 prompt body without a picture alignment line. With images enabled, Wan Guidance puts the [MiniMax base guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) instruction on the first line, leaves one blank line, then appends your input unchanged. It selects the opening-only, closing-only or two-image format from the images H3 receives. With both images disabled, it passes the input through unchanged.
+
+Write shot labels and cut times in your input. Begin with `[Shot 1]` and give later cuts a time such as `[Shot 2] At 00:03.500,`. The closing image uses the last `[Shot N]` marker in the visual description, defaulting to Shot 1. The alignment line uses the full duration in decimal seconds, so a 124-frame clip at 24 fps ends at 5.17 seconds.
 
 ### Motion, duration and resolution
 
