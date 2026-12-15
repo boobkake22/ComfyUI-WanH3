@@ -13,6 +13,7 @@ BUNDLE = "YAW_WAN_REFERENCES_V20"
 FINISHES = ("High estimate", "One low step", "Finished window")
 ADHERENCE = ("No reference", "Semantic only", "Partial", "Native")
 MOTION = ("H3 pace", "Phase")
+_PHASE_ASPECT_TOLERANCE_PERCENT = 6
 
 
 class References(NamedTuple):
@@ -235,6 +236,19 @@ def _encode(clip, vae, prompt, width, height, length, first_frame, last_frame):
     )
 
 
+def _check_phase_aspect(wan_width, wan_height, h3_width, h3_height):
+    # Phase compares normalized motion grids. Allow for rounding to Wan's
+    # 16-pixel and H3's 32-pixel grids, including the 4:3 and 3:4 presets.
+    # Cross products keep the boundary exact and symmetric in both orientations.
+    smaller, larger = sorted((wan_width * h3_height, h3_width * wan_height))
+    if 100 * (larger - smaller) > _PHASE_ASPECT_TOLERANCE_PERCENT * smaller:
+        raise ValueError(
+            f"Phase needs aspect ratios within {_PHASE_ASPECT_TOLERANCE_PERCENT}% of each other. "
+            f"Wan is {wan_width}×{wan_height} and H3 is {h3_width}×{h3_height}. "
+            "Choose the same aspect preset on both models or use H3 pace."
+        )
+
+
 def _final_shot(prompt):
     """Read the last visual shot marker without editing the body sent to H3."""
     # Dialogue and sound notes may refer to other shots.
@@ -335,7 +349,7 @@ class H3WanGuidance:
                     {
                         "default": "H3 pace",
                         "tooltip": "H3 pace leaves timing to H3. Phase follows the Wan draft during early Euler steps. "
-                        "For Phase, match duration and aspect ratio. Motion is independent of the images.",
+                        f"Use plain Euler, equal durations and aspect ratios within {_PHASE_ASPECT_TOLERANCE_PERCENT}% for Phase.",
                     },
                 ),
             },
@@ -383,8 +397,8 @@ class H3WanGuidance:
         if motion == "Phase":
             _rgb(references.draft, "the original Wan draft")
             conditioning.check_draft(references.draft, length)
-            if references.draft.shape[1] * width != references.draft.shape[2] * height:
-                raise ValueError("Match the Wan and H3 aspect ratios for Phase, or use H3 pace.")
+            wan_height, wan_width = references.draft.shape[1:3]
+            _check_phase_aspect(wan_width, wan_height, width, height)
         warnings = []
         first = _resolve("Opening", references.opening_finish, opening_adherence, warnings)
         last = _resolve("Closing", references.closing_finish, closing_adherence, warnings)

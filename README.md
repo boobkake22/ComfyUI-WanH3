@@ -80,7 +80,9 @@ With automatic alignment on, write shot labels and cut times in your input. Begi
 
 **H3 pace** leaves timing to H3 and allows different durations. Choose **No reference** at both ends and **H3 pace** for an H3-only comparison. The sample still runs the Wan preview.
 
-**Phase** measures motion in the original draft. During up to four early Euler steps, it nudges the timing of H3's own video prediction toward that motion. It can help align action, but cannot guarantee the same choreography. Use plain Euler, matching durations and matching aspect ratios. Feed the original 16 fps Wan decode to the node. No interpolation step is required.
+**Phase** measures motion in the original draft. During up to four early Euler steps, it nudges the timing of H3's own video prediction toward that motion. It can help align action, but cannot guarantee the same choreography. Use plain Euler, equal durations and the same aspect preset on both models. Feed the original 16 fps Wan decode to the node. No interpolation step is required.
+
+The pickers round to different pixel grids. Phase accepts a difference of up to **6%** between aspect ratios, measured relative to the smaller ratio. For example, the two 16∶9 presets **1280 × 720 → 1280 × 736** differ by 2.22%. Phase compares motion on its existing shared grid and leaves both selected resolutions unchanged. For larger framing changes, choose **H3 pace**.
 
 The five-second example uses 81 Wan frames and 124 H3 frames. H3 rounds up to its supported frame grid at 24 fps. H3 width and height must be multiples of 32.
 

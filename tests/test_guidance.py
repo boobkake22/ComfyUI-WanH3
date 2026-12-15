@@ -95,10 +95,10 @@ class GuidanceTests(unittest.TestCase):
         # Record Qwen's input images independently of the later visual anchor rows.
         self.assertIs(clip, self.clip)
         self.assertIs(vae, self.vae)
-        self.assertEqual((width, height), (448, 256))
+        video, _ = self.av["samples"].unbind()
+        self.assertEqual((width, height), (video.shape[-1] * 16, video.shape[-2] * 16))
         self.prompt = prompt
         self.frames = first_frame, last_frame
-        video, _ = self.av["samples"].unbind()
         tokens, keyframes = [], []
         for frame, image, latent in (
             (0, first_frame, video[:, :, :1]),
@@ -324,6 +324,44 @@ class GuidanceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.build(**change)
         self.encoder.assert_not_called()
+
+    def test_phase_allows_rounded_picker_sizes_without_resizing_references(self):
+        for ww, wh, width, height in (
+            (1280, 720, 1280, 736),
+            (720, 1280, 736, 1280),
+            (1104, 816, 736, 576),
+            (816, 1104, 576, 736),
+        ):
+            with self.subTest(wan=(ww, wh), h3=(width, height)):
+                # Expanded views avoid allocating full-resolution clips in CPU tests.
+                draft = torch.zeros(1).expand(81, wh, ww, 3)
+                refs = nodes.References(draft[:1], draft[-1:], "Finished window", "High estimate", draft)
+                video = torch.zeros(1).expand(1, 24, 37, height // 16, width // 16)
+                self.av = joint_latent(video, self.audio)
+                _, sampler, _ = self.build(
+                    references=refs, width=width, height=height, motion="Phase", opening_adherence="Native"
+                )
+                self.assertIsNot(sampler, self.euler)
+                self.assertIs(self.frames[0], refs.opening)
+                self.assertIs(self.frames[1], refs.closing)
+
+    def test_phase_aspect_limit_is_inclusive_and_symmetric(self):
+        for width, height in ((1696, 1600), (1600, 1696)):
+            nodes._check_phase_aspect(1600, 1600, width, height)
+            nodes._check_phase_aspect(width, height, 1600, 1600)
+        for width, height in ((1728, 1600), (1600, 1728), (1280, 720)):
+            with self.assertRaisesRegex(ValueError, "6%"):
+                nodes._check_phase_aspect(1600, 1600, width, height)
+            with self.assertRaisesRegex(ValueError, "6%"):
+                nodes._check_phase_aspect(width, height, 1600, 1600)
+
+    def test_large_mismatch_stays_available_with_h3_pace(self):
+        draft = torch.zeros(1).expand(81, 480, 640, 3)
+        refs = self.refs._replace(draft=draft)
+        with self.assertRaisesRegex(ValueError, "640.*480.*448.*256.*H3 pace"):
+            self.build(references=refs, motion="Phase")
+        self.encoder.assert_not_called()
+        self.assertIs(self.build(references=refs, motion="H3 pace")[1], self.euler)
 
     def test_mistagged_visual_anchor_cannot_bypass_the_guard(self):
         def wrong_index(*args, **kwargs):

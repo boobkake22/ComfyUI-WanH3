@@ -2257,7 +2257,7 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "No reference omits that image. Semantic only lets H3 interpret it. Partial anchors the first interval. Native anchors throughout.\n\nUnfinished images fall back to Semantic only if you ask for an anchor. The other end stays independent.\n\nH3 pace allows different durations. Phase follows Wan motion early. Match the durations and aspect ratios for Phase and use Euler."
+        "No reference omits that image. Semantic only lets H3 interpret it. Partial anchors the first interval. Native anchors throughout.\n\nUnfinished images fall back to Semantic only if you ask for an anchor. The other end stays independent.\n\nH3 pace allows different durations. Phase follows Wan motion early. Use plain Euler, equal durations and aspect ratios within 6% for Phase."
       ]
     },
     {
@@ -2344,7 +2344,7 @@
       "inputs": [],
       "outputs": [],
       "widgets_values": [
-        "Wan → H3  ·  width × height\n7:4   ·  672 × 384 → 896 × 512  (default)\n16:9 ·  768 × 432 → 1024 × 576\n\nPhase needs the same aspect ratio and duration. Each example scales both dimensions by 4/3. Other scales work too. Use multiples of 32 for H3."
+        "Wan → H3  ·  width × height\n7:4   ·  672 × 384 → 896 × 512  (default)\n16:9 ·  768 × 432 → 1024 × 576\n\nPhase allows 6% aspect rounding, including 1280 × 720 → 1280 × 736. Match durations and use multiples of 32 for H3."
       ]
     },
     {
