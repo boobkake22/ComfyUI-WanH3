@@ -1,0 +1,4709 @@
+{
+  "id": "6e2aab6c-b410-4536-bb8f-7370a28936fb",
+  "revision": 0,
+  "last_node_id": 1364,
+  "last_link_id": 107,
+  "nodes": [
+    {
+      "type": "PrimitiveBoolean",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            38,
+            48,
+            51,
+            90,
+            92
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 10,
+      "pos": [
+        25,
+        90
+      ],
+      "size": [
+        340,
+        65
+      ],
+      "title": "01   Add one Wan low-noise step",
+      "flags": {},
+      "mode": 0,
+      "order": 0,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329"
+    },
+    {
+      "type": "PrimitiveBoolean",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            43,
+            49,
+            52
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 11,
+      "pos": [
+        25,
+        220
+      ],
+      "size": [
+        340,
+        65
+      ],
+      "title": "02   Interpolate with RIFE",
+      "flags": {},
+      "mode": 0,
+      "order": 1,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329"
+    },
+    {
+      "type": "PrimitiveInt",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            4,
+            44
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveInt",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        5,
+        "fixed"
+      ],
+      "id": 12,
+      "pos": [
+        25,
+        350
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "title": "Target seconds   /   try 5 to 15",
+      "flags": {},
+      "mode": 0,
+      "order": 2,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329"
+    },
+    {
+      "id": 1337,
+      "type": "RandomNoise",
+      "pos": [
+        25,
+        500
+      ],
+      "size": [
+        340,
+        85
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            73
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Wan seed   /   keep fixed",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        825147,
+        "fixed"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 427,
+      "type": "RandomNoise",
+      "pos": [
+        25,
+        635
+      ],
+      "size": [
+        340,
+        85
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            63,
+            99
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        239471,
+        "fixed"
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "title": "H3 seed   /   keep fixed"
+    },
+    {
+      "id": 28,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        400,
+        90
+      ],
+      "size": [
+        355,
+        265
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1,
+            85
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Wan   /   shot and action",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "Two adult tailors at a worktable, side by side. The tailor in a rust jacket passes a folded blue scarf to the tailor in cream. Hands briefly overlap, then separate. Warm window light, painted gouache textures, medium two-shot, fixed camera."
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 695,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        785,
+        90
+      ],
+      "size": [
+        350,
+        265
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            86
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   performance and sound",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "The tailor in rust says “Here you go” as the scarf changes hands. The tailor in cream smiles and stays silent. Allow natural lip and jaw motion. Soft cloth rustle and quiet room tone."
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "All three v0.3 options start on. For the v0.2 baseline, turn off 03, 04 and 05. Then enable one at a time. Keep the same seeds, prompts, Low and RIFE.\n\nWan reads the shot. H3 reads the shot and performance notes.\n\nBoth clips save in output/WanH3_v03. Each name records all five switches."
+      ],
+      "id": 13,
+      "pos": [
+        785,
+        420
+      ],
+      "size": [
+        350,
+        295
+      ],
+      "title": "Compare with fixed seeds",
+      "flags": {},
+      "mode": 0,
+      "order": 7,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329"
+    },
+    {
+      "id": 373,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1220,
+        90
+      ],
+      "size": [
+        535,
+        620
+      ],
+      "flags": {},
+      "order": 68,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 47
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 50,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "Wan reference   /   silent",
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+        "Node name for S&R": "VHS_VideoCombine",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "WanH3_v03/reference",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 14,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false
+        }
+      },
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 448,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1795,
+        90
+      ],
+      "size": [
+        535,
+        620
+      ],
+      "flags": {},
+      "order": 75,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 71
+        },
+        {
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 72
+        },
+        {
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": 53,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Filenames",
+          "type": "VHS_FILENAMES",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3 result   /   native audio",
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "4ee72c065db22c9d96c2427954dc69e7b908444b",
+        "Node name for S&R": "VHS_VideoCombine",
+        "aux_id": "Kosinkadink/ComfyUI-VideoHelperSuite"
+      },
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "WanH3_v03/H3",
+        "format": "video/h264-mp4",
+        "pix_fmt": "yuv420p",
+        "crf": 17,
+        "save_metadata": true,
+        "trim_to_audio": false,
+        "pingpong": false,
+        "save_output": true,
+        "videopreview": {
+          "hidden": false,
+          "paused": false
+        }
+      },
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 106,
+      "type": "CLIPLoader",
+      "pos": [
+        25,
+        1520
+      ],
+      "size": [
+        400,
+        115
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            2,
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "umt5_xxl_fp16.safetensors",
+        "wan",
+        "default"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "Wan   /   UMT5"
+    },
+    {
+      "id": 352,
+      "type": "CLIPTextEncode",
+      "pos": [
+        25,
+        1695
+      ],
+      "size": [
+        400,
+        145
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            12,
+            15,
+            26,
+            29
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Wan   /   negative prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "overexposure, static image, subtitles, text, watermark, muddy colors, blurry outlines, compression artifacts, flickering, unstable shapes, distorted geometry, temporal jumps"
+      ],
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "id": 117,
+      "type": "VAELoader",
+      "pos": [
+        25,
+        1905
+      ],
+      "size": [
+        400,
+        65
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "wan_2.1_vae.safetensors"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "Wan   /   video VAE"
+    },
+    {
+      "id": 14,
+      "type": "ComfyMathExpression",
+      "pos": [
+        25,
+        2040
+      ],
+      "size": [
+        400,
+        125
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 4
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            5
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "16 * max(1, a) + 1"
+      ],
+      "title": "Wan   /   16 fps + first frame",
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "id": 1352,
+      "type": "StepBudget",
+      "pos": [
+        25,
+        2235
+      ],
+      "size": [
+        400,
+        100
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "step_budget",
+          "type": "SAMPLING_STEP_BUDGET",
+          "links": [
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Accelerated schedule   /   7 gives 4 high",
+      "properties": {
+        "cnr_id": "ComfyUI-SamplingPlanner",
+        "ver": "89ef82ccadd8e312fa3c49ab5c49dd2232291fd6",
+        "Node name for S&R": "StepBudget",
+        "aux_id": "boobkake22/ComfyUI-SamplingPlanner"
+      },
+      "widgets_values": [
+        7,
+        30
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "type": "EmptyHunyuanLatentVideo",
+      "inputs": [
+        {
+          "name": "length",
+          "type": "INT",
+          "link": 5,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20,
+            74
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "EmptyHunyuanLatentVideo",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        672,
+        384,
+        81,
+        1
+      ],
+      "id": 330,
+      "pos": [
+        465,
+        1520
+      ],
+      "size": [
+        410,
+        145
+      ],
+      "title": "Wan T2V   /   empty draft canvas",
+      "flags": {},
+      "mode": 0,
+      "order": 42,
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 351,
+      "type": "CLIPTextEncode",
+      "pos": [
+        465,
+        1725
+      ],
+      "size": [
+        410,
+        85
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            14,
+            28
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Wan   /   encode shot prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 1322,
+      "type": "SamplingPlanWan22",
+      "pos": [
+        465,
+        1870
+      ],
+      "size": [
+        410,
+        200
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 18
+        },
+        {
+          "name": "step_budget",
+          "type": "SAMPLING_STEP_BUDGET",
+          "link": 19
+        },
+        {
+          "name": "sigma_override",
+          "shape": 7,
+          "type": "SAMPLING_SIGMA_BUDGET_OVERRIDE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "plan",
+          "type": "WAN22_SAMPLING_PLAN",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "acceleration_state",
+          "type": "SAMPLING_ACCELERATION_STATE",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-SamplingPlanner",
+        "ver": "89ef82ccadd8e312fa3c49ab5c49dd2232291fd6",
+        "Node name for S&R": "SamplingPlanWan22",
+        "aux_id": "boobkake22/ComfyUI-SamplingPlanner"
+      },
+      "widgets_values": [
+        "T2V",
+        "High + Low",
+        "simple",
+        "Balanced"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "Wan   /   T2V expert boundary"
+    },
+    {
+      "id": 1364,
+      "type": "SigmaBreakout",
+      "pos": [
+        465,
+        2150
+      ],
+      "size": [
+        410,
+        215
+      ],
+      "flags": {},
+      "order": 46,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "plan",
+          "type": "WAN22_SAMPLING_PLAN",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sigmas_high",
+          "type": "SIGMAS",
+          "links": [
+            95
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "sigmas_low",
+          "type": "SIGMAS",
+          "links": [
+            34
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "sigmas_all",
+          "type": "SIGMAS",
+          "links": [],
+          "slot_index": 2
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "links": [],
+          "slot_index": 3
+        },
+        {
+          "name": "steps_high",
+          "type": "INT",
+          "links": [],
+          "slot_index": 4
+        },
+        {
+          "name": "steps_low",
+          "type": "INT",
+          "links": [],
+          "slot_index": 5
+        },
+        {
+          "name": "shift",
+          "type": "FLOAT",
+          "links": [
+            9,
+            23
+          ],
+          "slot_index": 6
+        },
+        {
+          "name": "plan",
+          "type": "WAN22_SAMPLING_PLAN",
+          "links": [],
+          "slot_index": 7
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-SamplingPlanner",
+        "ver": "89ef82ccadd8e312fa3c49ab5c49dd2232291fd6",
+        "Node name for S&R": "SigmaBreakout",
+        "aux_id": "boobkake22/ComfyUI-SamplingPlanner"
+      },
+      "widgets_values": [],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "Wan   /   shared sigma schedule"
+    },
+    {
+      "id": 149,
+      "type": "UNETLoader",
+      "pos": [
+        955,
+        1520
+      ],
+      "size": [
+        650,
+        90
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7,
+            76
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "wan2.2_t2v_high_noise_14B_fp16.safetensors",
+        "default"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "High   /   Wan 2.2 T2V"
+    },
+    {
+      "id": 131,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        955,
+        1675
+      ],
+      "size": [
+        305,
+        90
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8,
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "High   /   Sage Attention",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c",
+        "Node name for S&R": "PathchSageAttentionKJ",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 107,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        1300,
+        1675
+      ],
+      "size": [
+        305,
+        90
+      ],
+      "flags": {},
+      "order": 48,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "shift",
+          "type": "FLOAT",
+          "link": 9,
+          "widget": {
+            "name": "shift"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "High   /   planner shift",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        8
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 234,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        955,
+        1825
+      ],
+      "size": [
+        650,
+        90
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            11
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "High   /   Lightx2v",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf16.safetensors",
+        1
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 312,
+      "type": "WanVideoNAG",
+      "pos": [
+        955,
+        1975
+      ],
+      "size": [
+        305,
+        175
+      ],
+      "flags": {},
+      "order": 55,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "High   /   negative guidance",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c",
+        "Node name for S&R": "WanVideoNAG",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        11,
+        0.25,
+        2.5,
+        "default",
+        false
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 1336,
+      "type": "CFGGuider",
+      "pos": [
+        1300,
+        1975
+      ],
+      "size": [
+        305,
+        115
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            16
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "High   /   CFG",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 1339,
+      "type": "KSamplerSelect",
+      "pos": [
+        955,
+        2205
+      ],
+      "size": [
+        305,
+        65
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "High   /   Euler",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 1343,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1300,
+        2155
+      ],
+      "size": [
+        305,
+        225
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 75
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 97
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            33,
+            88
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [
+            36
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "High pass   /   state and x₀",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Both outputs feed the trajectory estimate. Only the noisy state continues to Low."
+      ],
+      "id": 15,
+      "pos": [
+        955,
+        2330
+      ],
+      "size": [
+        305,
+        76
+      ],
+      "title": "Wan sampler outputs",
+      "flags": {},
+      "mode": 0,
+      "order": 13,
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 150,
+      "type": "UNETLoader",
+      "pos": [
+        1685,
+        1520
+      ],
+      "size": [
+        650,
+        90
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "wan2.2_t2v_low_noise_14B_fp16.safetensors",
+        "default"
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737",
+      "title": "Low   /   Wan 2.2 T2V"
+    },
+    {
+      "id": 132,
+      "type": "PathchSageAttentionKJ",
+      "pos": [
+        1685,
+        1675
+      ],
+      "size": [
+        305,
+        90
+      ],
+      "flags": {},
+      "order": 38,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            22
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Low   /   Sage Attention",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c",
+        "Node name for S&R": "PathchSageAttentionKJ",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        "auto",
+        false
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 108,
+      "type": "ModelSamplingSD3",
+      "pos": [
+        2030,
+        1675
+      ],
+      "size": [
+        305,
+        90
+      ],
+      "flags": {},
+      "order": 49,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        },
+        {
+          "name": "shift",
+          "type": "FLOAT",
+          "link": 23,
+          "widget": {
+            "name": "shift"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "Low   /   planner shift",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ModelSamplingSD3"
+      },
+      "widgets_values": [
+        8
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 233,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        1685,
+        1825
+      ],
+      "size": [
+        650,
+        90
+      ],
+      "flags": {},
+      "order": 53,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            25
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Low   /   Lightx2v",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf16.safetensors",
+        1.35
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 313,
+      "type": "WanVideoNAG",
+      "pos": [
+        1685,
+        1975
+      ],
+      "size": [
+        305,
+        175
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 25
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            27
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Low   /   negative guidance",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c",
+        "Node name for S&R": "WanVideoNAG",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [
+        10.993,
+        0.25,
+        2.5,
+        "default",
+        false
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 1346,
+      "type": "CFGGuider",
+      "pos": [
+        2030,
+        1975
+      ],
+      "size": [
+        305,
+        115
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 27
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 28
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            30
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Low   /   CFG",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 1348,
+      "type": "KSamplerSelect",
+      "pos": [
+        1685,
+        2205
+      ],
+      "size": [
+        305,
+        65
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            31
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Low   /   Euler",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 1345,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2030,
+        2155
+      ],
+      "size": [
+        305,
+        225
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 32
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 30
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 31
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 35
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            89
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [
+            37
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "One low step   /   take x₀",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 1360,
+      "type": "DisableNoise",
+      "pos": [
+        1685,
+        2335
+      ],
+      "size": [
+        305,
+        42
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            32
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Continue without fresh noise",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "DisableNoise"
+      },
+      "widgets_values": [],
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "type": "SplitSigmas",
+      "inputs": [
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "high_sigmas",
+          "type": "SIGMAS",
+          "links": [
+            35,
+            91
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "low_sigmas",
+          "type": "SIGMAS",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "SplitSigmas",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        1
+      ],
+      "id": 16,
+      "pos": [
+        25,
+        2565
+      ],
+      "size": [
+        540,
+        95
+      ],
+      "title": "First interval of the low schedule",
+      "flags": {},
+      "mode": 0,
+      "order": 50,
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "type": "ComfySwitchNode",
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "LATENT",
+          "link": 36
+        },
+        {
+          "name": "on_true",
+          "type": "LATENT",
+          "link": 37
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 38,
+          "widget": {
+            "name": "switch"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            78
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ComfySwitchNode",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 17,
+      "pos": [
+        25,
+        2725
+      ],
+      "size": [
+        540,
+        115
+      ],
+      "title": "Clean estimate   /   high or high + one",
+      "flags": {},
+      "mode": 0,
+      "order": 61,
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 737,
+      "type": "VAEDecode",
+      "pos": [
+        25,
+        3260
+      ],
+      "size": [
+        540,
+        65
+      ],
+      "flags": {},
+      "order": 64,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 79
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            40,
+            41
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "title": "Decode the selected prediction with Wan VAE"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The single Low toggle selects the last clean prediction, noisy state and exact sigma slice together. Keep Euler on both Wan stages. Do not force the last sigma to zero."
+      ],
+      "id": 18,
+      "pos": [
+        25,
+        3380
+      ],
+      "size": [
+        540,
+        95
+      ],
+      "title": "Match all three switches",
+      "flags": {},
+      "mode": 0,
+      "order": 17,
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "id": 613,
+      "type": "RIFE VFI",
+      "pos": [
+        650,
+        2565
+      ],
+      "size": [
+        425,
+        285
+      ],
+      "flags": {},
+      "order": 65,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "frames",
+          "type": "IMAGE",
+          "link": 40
+        },
+        {
+          "name": "optional_interpolation_states",
+          "shape": 7,
+          "type": "INTERPOLATION_STATES",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            42
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "RIFE   /   2× between decoded frames",
+      "properties": {
+        "cnr_id": "comfyui-frame-interpolation",
+        "ver": "26545cc2dd95bc3d27f056016300673bdeee78f5",
+        "Node name for S&R": "RIFE VFI",
+        "aux_id": "Fannovel16/ComfyUI-Frame-Interpolation"
+      },
+      "widgets_values": [
+        "rife47.pth",
+        1000,
+        2,
+        false,
+        true,
+        1,
+        "float32",
+        false,
+        1
+      ],
+      "color": "#3e3654",
+      "bgcolor": "#50466a"
+    },
+    {
+      "type": "ComfySwitchNode",
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "IMAGE",
+          "link": 41
+        },
+        {
+          "name": "on_true",
+          "type": "IMAGE",
+          "link": 42
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 43,
+          "widget": {
+            "name": "switch"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            45
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ComfySwitchNode",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 19,
+      "pos": [
+        1110,
+        2565
+      ],
+      "size": [
+        455,
+        115
+      ],
+      "title": "Source   /   original or interpolated",
+      "flags": {},
+      "mode": 0,
+      "order": 66,
+      "color": "#3e3654",
+      "bgcolor": "#50466a"
+    },
+    {
+      "id": 685,
+      "type": "ComfyMathExpression",
+      "pos": [
+        650,
+        2925
+      ],
+      "size": [
+        425,
+        140
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 44
+        },
+        {
+          "label": "b",
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": [],
+          "slot_index": 0
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            46,
+            58
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "5 + 17 * ceil((24 * max(1, a) - 5) / 17)"
+      ],
+      "title": "H3   /   24 fps on the 17k + 5 grid",
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "type": "ImageExpandBatch+",
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 45
+        },
+        {
+          "name": "size",
+          "type": "INT",
+          "link": 46,
+          "widget": {
+            "name": "size"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            47,
+            57
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_essentials",
+        "Node name for S&R": "ImageExpandBatch+",
+        "ver": "9d9f4bedfc9f0321c19faf71855e228c93bd0dc9",
+        "aux_id": "cubiq/ComfyUI_essentials"
+      },
+      "widgets_values": [
+        124,
+        "expand"
+      ],
+      "id": 20,
+      "pos": [
+        1110,
+        2755
+      ],
+      "size": [
+        455,
+        115
+      ],
+      "title": "Fit the full shot to the H3 frame count",
+      "flags": {},
+      "mode": 0,
+      "order": 67,
+      "color": "#3e3654",
+      "bgcolor": "#50466a"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Off    81 → 124\nRepeats frames. All 81 originals survive.\n\nOn    81 → 161 → 124\nRIFE adds midpoints. The fit keeps both endpoints and drops 37 frames from the expanded clip.\n\nCheck the draft for doubled edges or bending lines near occlusions. Both routes feed H3 directly in memory."
+      ],
+      "id": 21,
+      "pos": [
+        1110,
+        2945
+      ],
+      "size": [
+        455,
+        255
+      ],
+      "title": "Frame cadence   /   five-second example",
+      "flags": {},
+      "mode": 0,
+      "order": 18,
+      "color": "#3e3654",
+      "bgcolor": "#50466a"
+    },
+    {
+      "type": "StringFormat",
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "*",
+          "link": 48,
+          "label": "a"
+        },
+        {
+          "name": "values.b",
+          "type": "*",
+          "link": 49,
+          "label": "b",
+          "shape": 7
+        },
+        {
+          "name": "values.c",
+          "type": "*",
+          "link": 102,
+          "label": "c",
+          "shape": 7
+        },
+        {
+          "name": "values.d",
+          "type": "*",
+          "label": "d",
+          "shape": 7,
+          "link": 103
+        },
+        {
+          "name": "values.e",
+          "type": "*",
+          "label": "e",
+          "shape": 7,
+          "link": 104
+        },
+        {
+          "name": "values.f",
+          "type": "*",
+          "label": "f",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            50
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "StringFormat",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        "WanH3_v03/low{a:d}_rife{b:d}_motion{c:d}_adapt{d:d}_late{e:d}_reference"
+      ],
+      "id": 22,
+      "pos": [
+        1655,
+        2565
+      ],
+      "size": [
+        675,
+        230
+      ],
+      "title": "Output path   /   reference",
+      "flags": {},
+      "mode": 0,
+      "order": 39,
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "type": "StringFormat",
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "*",
+          "link": 51,
+          "label": "a"
+        },
+        {
+          "name": "values.b",
+          "type": "*",
+          "link": 52,
+          "label": "b",
+          "shape": 7
+        },
+        {
+          "name": "values.c",
+          "type": "*",
+          "link": 105,
+          "label": "c",
+          "shape": 7
+        },
+        {
+          "name": "values.d",
+          "type": "*",
+          "label": "d",
+          "shape": 7,
+          "link": 106
+        },
+        {
+          "name": "values.e",
+          "type": "*",
+          "label": "e",
+          "shape": 7,
+          "link": 107
+        },
+        {
+          "name": "values.f",
+          "type": "*",
+          "label": "f",
+          "shape": 7,
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            53
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "StringFormat",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        "WanH3_v03/low{a:d}_rife{b:d}_motion{c:d}_adapt{d:d}_late{e:d}_H3"
+      ],
+      "id": 23,
+      "pos": [
+        1655,
+        2860
+      ],
+      "size": [
+        675,
+        230
+      ],
+      "title": "Output path   /   H3",
+      "flags": {},
+      "mode": 0,
+      "order": 40,
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "0 means off. 1 means on.\n\nlow0_rife0_motion0_adapt0_late0   •   v0.2 settings\nlow0_rife0_motion0_adapt0_late1   •   extra high step only\nlow0_rife0_motion1_adapt1_late1   •   v0.3 defaults\n\nThe reference and H3 clips share the same switch labels. H3 receives the in-memory frame batch."
+      ],
+      "id": 24,
+      "pos": [
+        1655,
+        3160
+      ],
+      "size": [
+        675,
+        230
+      ],
+      "title": "Read the file names",
+      "flags": {},
+      "mode": 0,
+      "order": 22,
+      "color": "#2b343c",
+      "bgcolor": "#394650"
+    },
+    {
+      "id": 682,
+      "type": "CLIPLoader",
+      "pos": [
+        25,
+        3630
+      ],
+      "size": [
+        425,
+        120
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            54
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   Qwen3-VL",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_bf16.safetensors",
+        "minimax",
+        "default"
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 674,
+      "type": "VAELoader",
+      "pos": [
+        25,
+        3820
+      ],
+      "size": [
+        425,
+        70
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            55,
+            69
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   video VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_fp16.safetensors"
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 673,
+      "type": "VAELoader",
+      "pos": [
+        25,
+        3960
+      ],
+      "size": [
+        425,
+        70
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            56,
+            70
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   audio VAE",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Keep <Video 1> in the H3 prompt. The video VAE encodes the Wan draft as a reference. H3 generates a new video and audio pair from noise.\n\nThe two canvas sizes have the same aspect ratio. If you change them, keep Wan dimensions divisible by 16 and H3 dimensions divisible by 32. For RIFE, use multiples of 32 for both."
+      ],
+      "id": 25,
+      "pos": [
+        25,
+        4100
+      ],
+      "size": [
+        425,
+        245
+      ],
+      "title": "Reference conditioning",
+      "flags": {},
+      "mode": 0,
+      "order": 26,
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 728,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        485,
+        3630
+      ],
+      "size": [
+        440,
+        495
+      ],
+      "flags": {},
+      "order": 69,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 54
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 55
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 56
+        },
+        {
+          "label": "ref_image_0",
+          "name": "ref_images.ref_image_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "ref_video_0",
+          "name": "ref_videos.ref_video_0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 57
+        },
+        {
+          "name": "ref_videos.ref_video_1",
+          "type": "IMAGE",
+          "link": null,
+          "label": "ref_video_1",
+          "shape": 7
+        },
+        {
+          "label": "ref_video_audio_0",
+          "name": "ref_video_audios.ref_video_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "label": "ref_audio_0",
+          "name": "ref_audios.ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 87,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "name": "length",
+          "type": "INT",
+          "link": 58,
+          "widget": {
+            "name": "length"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            80
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            66,
+            81
+          ],
+          "slot_index": 1
+        }
+      ],
+      "title": "H3 REF2VA   /   <Video 1>",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "MiniMaxH3ReferenceToVideo"
+      },
+      "widgets_values": [
+        "",
+        1344,
+        768,
+        124,
+        "match"
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Check the hands as they separate, the ownership of the scarf, which person speaks and whether the painted style persists."
+      ],
+      "id": 26,
+      "pos": [
+        485,
+        4195
+      ],
+      "size": [
+        440,
+        150
+      ],
+      "title": "Look for changes after the occlusion",
+      "flags": {},
+      "mode": 0,
+      "order": 27,
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 681,
+      "type": "UNETLoader",
+      "pos": [
+        1010,
+        3630
+      ],
+      "size": [
+        455,
+        100
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            59
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_bf16.safetensors",
+        "default"
+      ],
+      "title": "H3   /   REF2VA BF16",
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 710,
+      "type": "MiniMaxH3TurboLoRA",
+      "pos": [
+        1010,
+        3800
+      ],
+      "size": [
+        455,
+        120
+      ],
+      "flags": {},
+      "order": 41,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 59
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            60
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-minimax-h3-turbo",
+        "ver": "546b5028f4934f5129eb6c7142c2f3e461dfddbf",
+        "Node name for S&R": "MiniMaxH3TurboLoRA",
+        "aux_id": "Larryvrh/ComfyUI-MiniMax-H3-Turbo"
+      },
+      "widgets_values": [
+        "minimax_h3_turbo_v4_step600_ema.safetensors",
+        0.7,
+        false
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "title": "H3   /   Turbo v4"
+    },
+    {
+      "id": 716,
+      "type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+      "pos": [
+        1010,
+        3990
+      ],
+      "size": [
+        455,
+        60
+      ],
+      "flags": {},
+      "order": 44,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 60
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            61,
+            62
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "H3   /   Sage Attention",
+      "properties": {
+        "cnr_id": "comfyui-kjnodes",
+        "ver": "6ab7e8130e449ed2c0037589bcf84146ceb7fc9c",
+        "Node name for S&R": "MiniMaxH3MemoryEfficientSageAttentionPatch",
+        "aux_id": "kijai/ComfyUI-KJNodes"
+      },
+      "widgets_values": [],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 578,
+      "type": "BasicScheduler",
+      "pos": [
+        1510,
+        3630
+      ],
+      "size": [
+        355,
+        125
+      ],
+      "flags": {},
+      "order": 47,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 61
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            65
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ],
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "title": "H3   /   full denoise"
+    },
+    {
+      "id": 680,
+      "type": "BasicGuider",
+      "pos": [
+        1510,
+        3965
+      ],
+      "size": [
+        355,
+        85
+      ],
+      "flags": {},
+      "order": 71,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 62
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 84
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            64
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "title": "H3   /   reference guidance"
+    },
+    {
+      "id": 431,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1910,
+        3630
+      ],
+      "size": [
+        420,
+        210
+      ],
+      "flags": {},
+      "order": 72,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 63
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 64
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 83
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 65
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 66
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            67,
+            68
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "title": "H3   /   joint video and audio"
+    },
+    {
+      "id": 522,
+      "type": "VAEDecode",
+      "pos": [
+        1910,
+        3910
+      ],
+      "size": [
+        420,
+        65
+      ],
+      "flags": {},
+      "order": 73,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 67
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 69
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            71
+          ],
+          "slot_index": 0
+        }
+      ],
+      "title": "Decode video",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 693,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1910,
+        4045
+      ],
+      "size": [
+        420,
+        65
+      ],
+      "flags": {},
+      "order": 74,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 68
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 70
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            72
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0",
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": [],
+      "title": "Decode stereo audio",
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "Note",
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The left preview shows the draft before H3 encoding. Adaptive reference operates after H3 encodes that batch. Motion alignment pairs the clean reference and confidence map with each early video prediction. The last Euler step uses H3 alone. Audio follows H3’s native joint sampler.\n\nRequires the Wan 2.2 and MiniMax H3 R2V packages and yaw_wan_h3_trajectory_v03.py."
+      ],
+      "id": 27,
+      "pos": [
+        1010,
+        4190
+      ],
+      "size": [
+        1320,
+        150
+      ],
+      "title": "How the sampler uses the reference",
+      "flags": {},
+      "mode": 0,
+      "order": 29,
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "id": 30,
+      "type": "YAWCaptureWanNoiseV3",
+      "title": "Wan   /   share the actual initial noise",
+      "pos": [
+        25,
+        875
+      ],
+      "size": [
+        510,
+        90
+      ],
+      "order": 45,
+      "flags": {},
+      "mode": 0,
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "properties": {
+        "Node name for S&R": "YAWCaptureWanNoiseV3"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 73
+        },
+        {
+          "name": "empty_wan_latent",
+          "type": "LATENT",
+          "link": 74
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wan_noise",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            75
+          ]
+        },
+        {
+          "name": "initial_noise",
+          "type": "YAW_WAN_EPSILON",
+          "slot_index": 1,
+          "links": [
+            77
+          ]
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 31,
+      "type": "YAWWanTrajectoryV3",
+      "title": "Wan   /   blend the last prediction with the path mean",
+      "pos": [
+        25,
+        1025
+      ],
+      "size": [
+        510,
+        155
+      ],
+      "order": 63,
+      "flags": {},
+      "mode": 0,
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "properties": {
+        "Node name for S&R": "YAWWanTrajectoryV3"
+      },
+      "inputs": [
+        {
+          "name": "wan_model",
+          "type": "MODEL",
+          "link": 76
+        },
+        {
+          "name": "initial_noise",
+          "type": "YAW_WAN_EPSILON",
+          "link": 77
+        },
+        {
+          "name": "state",
+          "type": "LATENT",
+          "link": 93
+        },
+        {
+          "name": "last_prediction",
+          "type": "LATENT",
+          "link": 78
+        },
+        {
+          "name": "used_sigmas",
+          "type": "SIGMAS",
+          "link": 94
+        }
+      ],
+      "outputs": [
+        {
+          "name": "draft",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            79
+          ]
+        },
+        {
+          "name": "confidence",
+          "type": "YAW_WAN_CONFIDENCE",
+          "slot_index": 1,
+          "links": [
+            82
+          ]
+        }
+      ],
+      "widgets_values": [
+        0.2
+      ]
+    },
+    {
+      "id": 32,
+      "type": "YAWH3TrajectoryEulerV3",
+      "title": "H3   /   guidance and visual reference",
+      "pos": [
+        580,
+        875
+      ],
+      "size": [
+        550,
+        325
+      ],
+      "order": 70,
+      "flags": {},
+      "mode": 0,
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "properties": {
+        "Node name for S&R": "YAWH3TrajectoryEulerV3"
+      },
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 80
+        },
+        {
+          "name": "av_latent",
+          "type": "LATENT",
+          "link": 81
+        },
+        {
+          "name": "confidence",
+          "type": "YAW_WAN_CONFIDENCE",
+          "link": 82
+        },
+        {
+          "name": "h3_noise",
+          "type": "NOISE",
+          "link": 99
+        },
+        {
+          "name": "motion_align",
+          "type": "BOOLEAN",
+          "link": 100,
+          "widget": {
+            "name": "motion_align"
+          }
+        },
+        {
+          "name": "adaptive_reference",
+          "type": "BOOLEAN",
+          "link": 101,
+          "widget": {
+            "name": "adaptive_reference"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            83
+          ]
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": [
+            84
+          ]
+        }
+      ],
+      "widgets_values": [
+        0.3,
+        4,
+        0.999,
+        true,
+        true,
+        9,
+        0.2
+      ]
+    },
+    {
+      "id": 33,
+      "type": "Note",
+      "title": "Stock H3 Euler comparison",
+      "pos": [
+        580,
+        1250
+      ],
+      "size": [
+        550,
+        105
+      ],
+      "order": 30,
+      "flags": {},
+      "mode": 0,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329",
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "Turn off 03, 04 and 05. Set trajectory_mix and strength to 0 and reference_signal to 0.999.\nRestore 0.20 and 0.30 for the v0.2 comparison."
+      ]
+    },
+    {
+      "id": 34,
+      "type": "StringFormat",
+      "title": "H3   /   editable prompt template",
+      "pos": [
+        1220,
+        875
+      ],
+      "size": [
+        535,
+        480
+      ],
+      "order": 34,
+      "flags": {},
+      "mode": 0,
+      "color": "#23443d",
+      "bgcolor": "#30574d",
+      "properties": {
+        "Node name for S&R": "StringFormat",
+        "cnr_id": "comfy-core",
+        "ver": "0.46.0"
+      },
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "*",
+          "link": 85,
+          "label": "a"
+        },
+        {
+          "name": "values.b",
+          "type": "*",
+          "link": 86,
+          "label": "b",
+          "shape": 7
+        },
+        {
+          "name": "values.c",
+          "type": "*",
+          "link": null,
+          "label": "c",
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            87
+          ]
+        }
+      ],
+      "widgets_values": [
+        "summary:\n[reference generation] Use <Video 1> for composition, camera movement, color and broad action. Render one continuous shot.\n\ndetailed_description:\n{a}\n\n{b}\n\nMaintain each person’s identity across occlusions. Keep hands attached to their owners. Resolve uncertain outlines into coherent forms."
+      ]
+    },
+    {
+      "id": 35,
+      "type": "Note",
+      "title": "What to watch for",
+      "pos": [
+        1795,
+        875
+      ],
+      "size": [
+        535,
+        480
+      ],
+      "order": 31,
+      "flags": {},
+      "mode": 0,
+      "color": "#4b3d1e",
+      "bgcolor": "#655329",
+      "properties": {},
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "03   Motion alignment\nDuring early guidance, H3 looks up to 9 latent groups in either direction for a better match, about 1.3 seconds. Watch the timing of the handoff. This needs strength and guide_steps above zero.\n\n04   Adaptive reference\nWhere Wan predictions disagree, H3 gets a noisier visual reference. adaptive_amount caps the local mix at 20% by default. Check the background and overlapping hands. This also works with strength at zero.\n\n05   Late high-noise step\nWan takes one extra high step close to the expert boundary. Compare the two silent previews first. Then compare late high alone against Low alone.\n\nKeep reference_signal at 0.999 to isolate these changes."
+      ]
+    },
+    {
+      "type": "ComfySwitchNode",
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "LATENT",
+          "link": 88
+        },
+        {
+          "name": "on_true",
+          "type": "LATENT",
+          "link": 89
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 90,
+          "widget": {
+            "name": "switch"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            93
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ComfySwitchNode",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 36,
+      "pos": [
+        25,
+        2905
+      ],
+      "size": [
+        540,
+        115
+      ],
+      "title": "Noisy state   /   same branch as x₀",
+      "flags": {},
+      "mode": 0,
+      "order": 62,
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "type": "ComfySwitchNode",
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "SIGMAS",
+          "link": 98
+        },
+        {
+          "name": "on_true",
+          "type": "SIGMAS",
+          "link": 91
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": 92,
+          "widget": {
+            "name": "switch"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "SIGMAS",
+          "links": [
+            94
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "ComfySwitchNode",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        false
+      ],
+      "id": 37,
+      "pos": [
+        25,
+        3090
+      ],
+      "size": [
+        540,
+        115
+      ],
+      "title": "Sigma slice   /   same branch as x₀",
+      "flags": {},
+      "mode": 0,
+      "order": 54,
+      "color": "#50372c",
+      "bgcolor": "#674737"
+    },
+    {
+      "type": "PrimitiveBoolean",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            100,
+            102,
+            105
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        true
+      ],
+      "id": 38,
+      "pos": [
+        400,
+        420
+      ],
+      "size": [
+        355,
+        65
+      ],
+      "title": "03   Motion alignment",
+      "flags": {},
+      "mode": 0,
+      "order": 19,
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "PrimitiveBoolean",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            101,
+            103,
+            106
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        true
+      ],
+      "id": 39,
+      "pos": [
+        400,
+        535
+      ],
+      "size": [
+        355,
+        65
+      ],
+      "title": "04   Adaptive reference",
+      "flags": {},
+      "mode": 0,
+      "order": 20,
+      "color": "#23443d",
+      "bgcolor": "#30574d"
+    },
+    {
+      "type": "PrimitiveBoolean",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "links": [
+            96,
+            104,
+            107
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveBoolean",
+        "ver": "0.46.0"
+      },
+      "widgets_values": [
+        true
+      ],
+      "id": 40,
+      "pos": [
+        400,
+        650
+      ],
+      "size": [
+        355,
+        65
+      ],
+      "title": "05   Late high-noise step",
+      "flags": {},
+      "mode": 0,
+      "order": 21,
+      "color": "#243c50",
+      "bgcolor": "#304e64"
+    },
+    {
+      "id": 41,
+      "type": "YAWLateHighSigmaV3",
+      "title": "Wan   /   extra evaluation near σ = 0.876",
+      "pos": [
+        25,
+        1250
+      ],
+      "size": [
+        510,
+        105
+      ],
+      "order": 51,
+      "flags": {},
+      "mode": 0,
+      "color": "#243c50",
+      "bgcolor": "#304e64",
+      "properties": {
+        "Node name for S&R": "YAWLateHighSigmaV3"
+      },
+      "inputs": [
+        {
+          "name": "sigmas_high",
+          "type": "SIGMAS",
+          "link": 95
+        },
+        {
+          "name": "enabled",
+          "type": "BOOLEAN",
+          "link": 96,
+          "widget": {
+            "name": "enabled"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sigmas_high",
+          "type": "SIGMAS",
+          "links": [
+            97,
+            98
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      28,
+      0,
+      351,
+      1,
+      "STRING"
+    ],
+    [
+      2,
+      106,
+      0,
+      351,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      106,
+      0,
+      352,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      12,
+      0,
+      14,
+      0,
+      "INT"
+    ],
+    [
+      5,
+      14,
+      1,
+      330,
+      0,
+      "INT"
+    ],
+    [
+      6,
+      1322,
+      0,
+      1364,
+      0,
+      "WAN22_SAMPLING_PLAN"
+    ],
+    [
+      7,
+      149,
+      0,
+      131,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      131,
+      0,
+      107,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      1364,
+      6,
+      107,
+      1,
+      "FLOAT"
+    ],
+    [
+      10,
+      107,
+      0,
+      234,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      234,
+      0,
+      312,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      352,
+      0,
+      312,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      312,
+      0,
+      1336,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      351,
+      0,
+      1336,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      352,
+      0,
+      1336,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      16,
+      1336,
+      0,
+      1343,
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      1339,
+      0,
+      1343,
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      131,
+      0,
+      1322,
+      0,
+      "MODEL"
+    ],
+    [
+      19,
+      1352,
+      0,
+      1322,
+      1,
+      "SAMPLING_STEP_BUDGET"
+    ],
+    [
+      20,
+      330,
+      0,
+      1343,
+      4,
+      "LATENT"
+    ],
+    [
+      21,
+      150,
+      0,
+      132,
+      0,
+      "MODEL"
+    ],
+    [
+      22,
+      132,
+      0,
+      108,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      1364,
+      6,
+      108,
+      1,
+      "FLOAT"
+    ],
+    [
+      24,
+      108,
+      0,
+      233,
+      0,
+      "MODEL"
+    ],
+    [
+      25,
+      233,
+      0,
+      313,
+      0,
+      "MODEL"
+    ],
+    [
+      26,
+      352,
+      0,
+      313,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      313,
+      0,
+      1346,
+      0,
+      "MODEL"
+    ],
+    [
+      28,
+      351,
+      0,
+      1346,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      29,
+      352,
+      0,
+      1346,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      30,
+      1346,
+      0,
+      1345,
+      1,
+      "GUIDER"
+    ],
+    [
+      31,
+      1348,
+      0,
+      1345,
+      2,
+      "SAMPLER"
+    ],
+    [
+      32,
+      1360,
+      0,
+      1345,
+      0,
+      "NOISE"
+    ],
+    [
+      33,
+      1343,
+      0,
+      1345,
+      4,
+      "LATENT"
+    ],
+    [
+      34,
+      1364,
+      1,
+      16,
+      0,
+      "SIGMAS"
+    ],
+    [
+      35,
+      16,
+      0,
+      1345,
+      3,
+      "SIGMAS"
+    ],
+    [
+      36,
+      1343,
+      1,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      37,
+      1345,
+      1,
+      17,
+      1,
+      "LATENT"
+    ],
+    [
+      38,
+      10,
+      0,
+      17,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      39,
+      117,
+      0,
+      737,
+      1,
+      "VAE"
+    ],
+    [
+      40,
+      737,
+      0,
+      613,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      737,
+      0,
+      19,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      613,
+      0,
+      19,
+      1,
+      "IMAGE"
+    ],
+    [
+      43,
+      11,
+      0,
+      19,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      44,
+      12,
+      0,
+      685,
+      0,
+      "INT"
+    ],
+    [
+      45,
+      19,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      46,
+      685,
+      1,
+      20,
+      1,
+      "INT"
+    ],
+    [
+      47,
+      20,
+      0,
+      373,
+      0,
+      "IMAGE"
+    ],
+    [
+      48,
+      10,
+      0,
+      22,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      49,
+      11,
+      0,
+      22,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      50,
+      22,
+      0,
+      373,
+      4,
+      "STRING"
+    ],
+    [
+      51,
+      10,
+      0,
+      23,
+      0,
+      "BOOLEAN"
+    ],
+    [
+      52,
+      11,
+      0,
+      23,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      53,
+      23,
+      0,
+      448,
+      4,
+      "STRING"
+    ],
+    [
+      54,
+      682,
+      0,
+      728,
+      0,
+      "CLIP"
+    ],
+    [
+      55,
+      674,
+      0,
+      728,
+      1,
+      "VAE"
+    ],
+    [
+      56,
+      673,
+      0,
+      728,
+      2,
+      "VAE"
+    ],
+    [
+      57,
+      20,
+      0,
+      728,
+      4,
+      "IMAGE"
+    ],
+    [
+      58,
+      685,
+      1,
+      728,
+      9,
+      "INT"
+    ],
+    [
+      59,
+      681,
+      0,
+      710,
+      0,
+      "MODEL"
+    ],
+    [
+      60,
+      710,
+      0,
+      716,
+      0,
+      "MODEL"
+    ],
+    [
+      61,
+      716,
+      0,
+      578,
+      0,
+      "MODEL"
+    ],
+    [
+      62,
+      716,
+      0,
+      680,
+      0,
+      "MODEL"
+    ],
+    [
+      63,
+      427,
+      0,
+      431,
+      0,
+      "NOISE"
+    ],
+    [
+      64,
+      680,
+      0,
+      431,
+      1,
+      "GUIDER"
+    ],
+    [
+      65,
+      578,
+      0,
+      431,
+      3,
+      "SIGMAS"
+    ],
+    [
+      66,
+      728,
+      1,
+      431,
+      4,
+      "LATENT"
+    ],
+    [
+      67,
+      431,
+      0,
+      522,
+      0,
+      "LATENT"
+    ],
+    [
+      68,
+      431,
+      0,
+      693,
+      0,
+      "LATENT"
+    ],
+    [
+      69,
+      674,
+      0,
+      522,
+      1,
+      "VAE"
+    ],
+    [
+      70,
+      673,
+      0,
+      693,
+      1,
+      "VAE"
+    ],
+    [
+      71,
+      522,
+      0,
+      448,
+      0,
+      "IMAGE"
+    ],
+    [
+      72,
+      693,
+      0,
+      448,
+      1,
+      "AUDIO"
+    ],
+    [
+      73,
+      1337,
+      0,
+      30,
+      0,
+      "NOISE"
+    ],
+    [
+      74,
+      330,
+      0,
+      30,
+      1,
+      "LATENT"
+    ],
+    [
+      75,
+      30,
+      0,
+      1343,
+      0,
+      "NOISE"
+    ],
+    [
+      76,
+      149,
+      0,
+      31,
+      0,
+      "MODEL"
+    ],
+    [
+      77,
+      30,
+      1,
+      31,
+      1,
+      "YAW_WAN_EPSILON"
+    ],
+    [
+      78,
+      17,
+      0,
+      31,
+      3,
+      "LATENT"
+    ],
+    [
+      79,
+      31,
+      0,
+      737,
+      0,
+      "LATENT"
+    ],
+    [
+      80,
+      728,
+      0,
+      32,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      81,
+      728,
+      1,
+      32,
+      1,
+      "LATENT"
+    ],
+    [
+      82,
+      31,
+      1,
+      32,
+      2,
+      "YAW_WAN_CONFIDENCE"
+    ],
+    [
+      83,
+      32,
+      0,
+      431,
+      2,
+      "SAMPLER"
+    ],
+    [
+      84,
+      32,
+      1,
+      680,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      85,
+      28,
+      0,
+      34,
+      0,
+      "STRING"
+    ],
+    [
+      86,
+      695,
+      0,
+      34,
+      1,
+      "STRING"
+    ],
+    [
+      87,
+      34,
+      0,
+      728,
+      8,
+      "STRING"
+    ],
+    [
+      88,
+      1343,
+      0,
+      36,
+      0,
+      "LATENT"
+    ],
+    [
+      89,
+      1345,
+      0,
+      36,
+      1,
+      "LATENT"
+    ],
+    [
+      90,
+      10,
+      0,
+      36,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      91,
+      16,
+      0,
+      37,
+      1,
+      "SIGMAS"
+    ],
+    [
+      92,
+      10,
+      0,
+      37,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      93,
+      36,
+      0,
+      31,
+      2,
+      "LATENT"
+    ],
+    [
+      94,
+      37,
+      0,
+      31,
+      4,
+      "SIGMAS"
+    ],
+    [
+      95,
+      1364,
+      0,
+      41,
+      0,
+      "SIGMAS"
+    ],
+    [
+      96,
+      40,
+      0,
+      41,
+      1,
+      "BOOLEAN"
+    ],
+    [
+      97,
+      41,
+      0,
+      1343,
+      3,
+      "SIGMAS"
+    ],
+    [
+      98,
+      41,
+      0,
+      37,
+      0,
+      "SIGMAS"
+    ],
+    [
+      99,
+      427,
+      0,
+      32,
+      3,
+      "NOISE"
+    ],
+    [
+      100,
+      38,
+      0,
+      32,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      101,
+      39,
+      0,
+      32,
+      5,
+      "BOOLEAN"
+    ],
+    [
+      102,
+      38,
+      0,
+      22,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      103,
+      39,
+      0,
+      22,
+      3,
+      "BOOLEAN"
+    ],
+    [
+      104,
+      40,
+      0,
+      22,
+      4,
+      "BOOLEAN"
+    ],
+    [
+      105,
+      38,
+      0,
+      23,
+      2,
+      "BOOLEAN"
+    ],
+    [
+      106,
+      39,
+      0,
+      23,
+      3,
+      "BOOLEAN"
+    ],
+    [
+      107,
+      40,
+      0,
+      23,
+      4,
+      "BOOLEAN"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "01    /    Wan → H3    •    Trajectory experiment    /    v0.3",
+      "bounding": [
+        0,
+        0,
+        1160,
+        735
+      ],
+      "color": "#d7ac53",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "02    /    Compare at 24 fps     •     Reference and render",
+      "bounding": [
+        1195,
+        0,
+        1160,
+        735
+      ],
+      "color": "#9684c4",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "03    /    Wan   •   Shot, seed and schedule",
+      "bounding": [
+        0,
+        1430,
+        900,
+        995
+      ],
+      "color": "#5488b4",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "04    /    High noise   •   Always runs",
+      "bounding": [
+        935,
+        1430,
+        690,
+        995
+      ],
+      "color": "#5488b4",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "05    /    Low noise   •   Optional",
+      "bounding": [
+        1665,
+        1430,
+        690,
+        995
+      ],
+      "color": "#c58658",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "06    /    Choose the Wan prediction",
+      "bounding": [
+        0,
+        2475,
+        590,
+        1010
+      ],
+      "color": "#c58658",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 7,
+      "title": "07    /    Match the H3 timeline",
+      "bounding": [
+        625,
+        2475,
+        970,
+        1010
+      ],
+      "color": "#9684c4",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 8,
+      "title": "08    /    Label each trial",
+      "bounding": [
+        1630,
+        2475,
+        725,
+        1010
+      ],
+      "color": "#687e90",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 9,
+      "title": "09    /    H3   •   Silent video reference",
+      "bounding": [
+        0,
+        3540,
+        950,
+        860
+      ],
+      "color": "#53a88e",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 10,
+      "title": "10    /    H3   •   Generate picture and sound",
+      "bounding": [
+        985,
+        3540,
+        1370,
+        860
+      ],
+      "color": "#53a88e",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 11,
+      "title": "03a    /    Wan and H3 controls",
+      "bounding": [
+        0,
+        785,
+        1160,
+        595
+      ],
+      "color": "#d7ac53",
+      "font_size": 26,
+      "flags": {}
+    },
+    {
+      "id": 12,
+      "title": "03b    /    H3 prompt and test notes",
+      "bounding": [
+        1195,
+        785,
+        1160,
+        595
+      ],
+      "color": "#53a88e",
+      "font_size": 26,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.62,
+      "offset": [
+        40,
+        55
+      ]
+    },
+    "frontendVersion": "1.59.6",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": false
+  },
+  "version": 0.4
+}

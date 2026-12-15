@@ -1,0 +1,191 @@
+"""CPU integration checks for motion controls, the joint Euler sampler and trial labels."""
+import sys
+import unittest
+from itertools import product
+from types import ModuleType, SimpleNamespace
+
+import torch
+
+if __package__:
+    from . import yaw_wan_h3_trajectory_v10 as bridge
+else:
+    import yaw_wan_h3_trajectory_v10 as bridge
+
+
+OFF = (False, False, False)
+ON = (True, True, True)
+
+
+def to_d(x, sigma, denoised):
+    return (x - denoised) / sigma
+
+
+def euler(model, x, sigmas, extra_args=None, callback=None, disable=None):
+    for i, (sigma, following) in enumerate(zip(sigmas, sigmas[1:])):
+        clean = model(x, sigma.expand(x.shape[0]), **(extra_args or {}))
+        if callback:
+            callback(dict(i=i, x=x, denoised=clean, sigma=sigma, sigma_hat=sigma))
+        x = x + to_d(x, sigma, clean) * (following - sigma)
+    return x
+
+
+def controls(flags=OFF, legacy=False, pace="Use switches", gain=.04):
+    temporal, = bridge.v8.H3Temporal().build(legacy, .65, 24)
+    timing, = bridge.v9.H3Timing().build(False, legacy, legacy, "85", 1, 4, .015, 3)
+    return bridge.H3Motion().build("Hold" if legacy else "Off", temporal,
+                                   timing, *flags, pace, gain, 4, 24)
+
+
+class SamplerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # A textured pan stops well before the speaker. H3 predicts a later stop.
+        rng = torch.Generator().manual_seed(42)
+        field = torch.rand((48, 84, 3), generator=rng)
+        cls.images = torch.stack([field.roll(min(i, 43), 1) for i in range(81)])
+        features = torch.randn((24, 12, 21), generator=rng)
+        cls.video = torch.stack([features.roll(min(i, 26), 2) for i in range(37)], 1)[None]
+        cls.guide = {"samples": cls.video.roll(-4, 2)}
+        audio = torch.linspace(-1, 1, 32 * 2 * 207).reshape(1, 32, 2, 207)
+        cls.av = {"samples": SimpleNamespace(is_nested=True, unbind=lambda: (cls.video, audio))}
+        cls.raw = torch.cat((cls.video.flatten(), audio.flatten())).view(1, 1, -1)
+        cls.cut = cls.video.numel()
+
+        comfy = ModuleType("comfy")
+        comfy.samplers = SimpleNamespace(KSAMPLER=lambda fn: fn, ksampler=lambda name: {"euler": euler}[name])
+        comfy.latent_formats = SimpleNamespace(
+            MiniMaxH3Video=SimpleNamespace(latent_rgb_factors=torch.eye(24, 3).tolist()))
+        comfy.k_diffusion = ModuleType("comfy.k_diffusion")
+        comfy.k_diffusion.sampling = SimpleNamespace(
+            sample_euler=euler, to_d=to_d, trange=lambda n, **kwargs: range(n))
+        for name, module in (("comfy", comfy), ("comfy.samplers", comfy.samplers),
+                             ("comfy.latent_formats", comfy.latent_formats),
+                             ("comfy.k_diffusion", comfy.k_diffusion),
+                             ("comfy.k_diffusion.sampling", comfy.k_diffusion.sampling)):
+            if name in sys.modules:
+                cls.addClassCleanup(sys.modules.__setitem__, name, sys.modules[name])
+            else:
+                cls.addClassCleanup(sys.modules.pop, name, None)
+            sys.modules[name] = module
+
+    def args(self, config, color=False, coverage=(True, True)):
+        motion, structure, temporal, timing = config
+        return (self.av, None, color, structure, .35, coverage, .25, 4, False,
+                temporal, timing, motion, None)
+
+    def sample(self, config, *, old=False, coverage=(True, True), color=False, steps=8):
+        node = bridge.v9.H3Guidance() if old else bridge.H3Guidance()
+        args = list(self.args(config, color, coverage))
+        if old:
+            args = args[:-2]
+        lazy = node.check_lazy_status(*args)
+        if "guide_latent" in lazy:
+            args[1] = self.guide
+        if "wan_images" in lazy:
+            args[-1] = self.images
+        self.assertFalse(node.check_lazy_status(*args))
+        sampler, = node.build(*args)
+        t = torch.linspace(1., 0., steps + 1)
+        sigmas = 12 * t / (1 + 11 * t)
+        calls, events = [], []
+        original = self.raw.clone()
+
+        def predict(x, sigma, seed):
+            self.assertEqual(seed, 239471)
+            calls.append(sigma.item())
+            # Hold predictions fixed to isolate the sampler's direct changes.
+            return self.raw
+
+        final = sampler(predict, torch.zeros_like(self.raw), sigmas, extra_args={"seed": 239471},
+                        callback=events.append, disable=True)
+        self.assertEqual(calls, sigmas[:-1].tolist())
+        self.assertEqual([e["i"] for e in events], list(range(steps)))
+        self.assertTrue(torch.equal(self.raw, original))
+        clean = torch.stack([e["denoised"] for e in events])
+        states = torch.stack([e["x"] for e in events] + [final])
+        self.assertTrue(torch.equal(clean[-1], original))
+        self.assertTrue(torch.isfinite(states).all())
+        return clean, states, sigmas
+
+    def test_lazy_inputs_follow_effective_controls(self):
+        node = bridge.H3Guidance()
+        for flags, legacy in product(product((False, True), repeat=3), (False, True)):
+            with self.subTest(flags=flags, legacy=legacy):
+                args = self.args(controls(flags, legacy))
+                required = {"guide_latent"} if legacy else set()
+                if any(flags):
+                    required.add("wan_images")
+                self.assertEqual(set(node.check_lazy_status(*args)), required)
+        free = controls(ON, legacy=True, pace="H3 pace")
+        self.assertEqual(node.check_lazy_status(*self.args(free)), [])
+        self.assertEqual(node.check_lazy_status(*self.args(free, color=True)), ["guide_latent"])
+        self.assertEqual(node.check_lazy_status(*self.args(controls(ON, gain=0.))), [])
+
+    def test_off_and_zero_gain_match_v09_exactly(self):
+        for legacy, color in product((False, True), repeat=2):
+            reference = self.sample(controls(legacy=legacy), old=True, color=color)
+            for plan in (controls(OFF, legacy), controls(ON, legacy, gain=0.)):
+                for expected, actual in zip(reference, self.sample(plan, color=color)):
+                    self.assertTrue(torch.equal(expected, actual))
+
+    def test_h3_pace_removes_interior_anchors_and_timing_but_preserves_color(self):
+        free = controls(ON, legacy=True, pace="H3 pace")
+        _, profile, temporal, timing = free
+        self.assertEqual((profile, temporal.strength, timing.early_gain, timing.frames),
+                         ("Off", 0., 0., ()))
+        for color in (False, True):
+            expected = self.sample(controls(), old=True, color=color)
+            for a, b in zip(expected, self.sample(free, color=color)):
+                self.assertTrue(torch.equal(a, b))
+
+    def test_combinations_preserve_audio_and_release_the_final_steps(self):
+        clean, base, _ = self.sample(controls(), old=True)
+        for flags in product((False, True), repeat=3):
+            with self.subTest(flags=flags):
+                pred, states, sigmas = self.sample(controls(flags))
+                self.assertTrue(torch.equal(pred, clean))
+                self.assertTrue(torch.equal(states[..., self.cut:], base[..., self.cut:]))
+                for i in range(4, len(sigmas) - 1):
+                    expected = states[i] + to_d(states[i], sigmas[i], pred[i]) * (sigmas[i+1] - sigmas[i])
+                    self.assertTrue(torch.equal(expected, states[i+1]))
+        for a, b in zip(self.sample(controls(ON), steps=1), self.sample(controls(), old=True, steps=1)):
+            self.assertTrue(torch.equal(a, b))
+
+    def test_coverage_and_legacy_coexistence(self):
+        config = controls(ON, legacy=True)
+        self.assertEqual(config[1:], controls(OFF, legacy=True)[1:])
+        self.assertEqual(config[-1].frames, (85,))
+        coverage = (False, False)
+        clean, base, _ = self.sample(config, coverage=coverage, color=True, old=True)
+        pred, states, _ = self.sample(config, coverage=coverage, color=True)
+        self.assertTrue(torch.equal(pred, clean))
+        self.assertTrue(torch.equal(states[..., self.cut:], base[..., self.cut:]))
+        delta = (states - base)[..., :self.cut].reshape(len(states), *self.video.shape)
+        self.assertEqual(delta[:, :, :, (0, -1)].abs().max().item(), 0.)
+        self.assertGreater(delta[:, :, :, 1:-1].abs().max().item(), 0.)
+
+    def test_labels_distinguish_fl2va_combinations_and_leave_ref2va_alone(self):
+        anchors, = bridge.v7.H3Experiment().build("Semantic only", "Early 1", 4, 4)
+        names = bridge.H3TrialNames().build
+        fl, ref = set(), set()
+        for flags in product((False, True), repeat=3):
+            motion, profile, temporal, timing = controls(flags)
+            args = (False, False, True, False, profile, True, False, anchors, (True, True),
+                    temporal, timing, motion)
+            source, output = names(False, *args)
+            self.assertTrue(output.startswith("WanH3_v10/FL2VA_"))
+            self.assertEqual(source.removesuffix("_reference"), output.removesuffix("_H3"))
+            tag = "_f%dp%da%d" % flags if any(flags) else "_v09"
+            self.assertIn(tag, output)
+            fl.add(output)
+            ref.add(names(True, *args))
+        self.assertEqual((len(fl), len(ref)), (8, 1))
+        self.assertTrue(next(iter(ref))[1].startswith("WanH3_v10/REF2VA_"))
+        motion, profile, temporal, timing = controls(ON, legacy=True, pace="H3 pace")
+        result = names(False, False, False, True, False, profile, True, False, anchors,
+                       (True, True), temporal, timing, motion)
+        self.assertTrue(result[1].endswith("_h3pace_H3"))
+
+
+if __name__ == "__main__":
+    unittest.main()
