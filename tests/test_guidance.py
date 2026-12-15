@@ -207,7 +207,7 @@ class GuidanceTests(unittest.TestCase):
         self.build()
         original = self.prompt
         self.assertTrue(original.startswith("How the reference pictures align"))
-        self.build(auto_picture_alignment=True)
+        self.build(auto_prompt_header=True)
         self.assertEqual(self.prompt, original)
 
     def test_manual_prompt_passes_through_with_the_selected_images(self):
@@ -223,7 +223,7 @@ class GuidanceTests(unittest.TestCase):
                     prompt=prompt,
                     opening_adherence=opening,
                     closing_adherence=closing,
-                    auto_picture_alignment=False,
+                    auto_prompt_header=False,
                 )
                 self.assertEqual(self.prompt, prompt)
                 self.assertIs(sampler, self.euler)
@@ -241,7 +241,7 @@ class GuidanceTests(unittest.TestCase):
             opening_adherence="Native",
             closing_adherence="Partial",
             motion="Phase",
-            auto_picture_alignment=False,
+            auto_prompt_header=False,
         )
         self.assertEqual(self.prompt, BODY)
         self.assertIsNot(sampler, self.euler)

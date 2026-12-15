@@ -317,7 +317,7 @@ class H3WanGuidance:
                     {
                         "forceInput": True,
                         "tooltip": "Supply the H3 prompt body with any shot labels and cut times. "
-                        "Turn off auto_picture_alignment to pass a complete prompt through unchanged.",
+                        "Turn off auto_prompt_header to pass a complete prompt through unchanged.",
                     },
                 ),
                 "width": ("INT", {"forceInput": True, "min": 32}),
@@ -340,7 +340,7 @@ class H3WanGuidance:
                 ),
             },
             "optional": {
-                "auto_picture_alignment": (
+                "auto_prompt_header": (
                     "BOOLEAN",
                     {
                         "default": True,
@@ -367,7 +367,7 @@ class H3WanGuidance:
         opening_adherence,
         closing_adherence,
         motion,
-        auto_picture_alignment=True,
+        auto_prompt_header=True,
     ):
         if not isinstance(references, References):
             raise ValueError("Use the references output from WanH3 Reference Preparation.")
@@ -397,7 +397,7 @@ class H3WanGuidance:
         for img, mode in ((a, first), (b, last)):
             if mode != "No reference":
                 _rgb(img, "the prepared reference", 1)
-        if auto_picture_alignment:
+        if auto_prompt_header:
             prompt = _aligned_prompt(prompt, a is not None, b is not None, length)
         positive, latent = _encode(clip, vae, prompt, width, height, length, a, b)
         if conditioning.frame_count(latent) != length:

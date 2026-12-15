@@ -39,7 +39,7 @@ Model weights are separate. Select the filenames you have installed in each load
 
 ### First run
 
-1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Leave **auto_picture_alignment** on for the examples.
+1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Leave **auto_prompt_header** on for the examples.
 2. In the gold **02** group, start with a **Finished window** opening, **One low step** closing, **Semantic only** at both ends and **H3 pace**. Queue the workflow.
 3. Compare the silent draft, the two prepared pictures and the H3 video with sound. The samples save both videos under `output/WanH3`. The draft preview shows the high expert's estimate, before any finishing.
 4. To match the opening more closely, change only **Opening adherence** to **Native** and queue again. ComfyUI can reuse the prepared references while they remain cached.
@@ -69,7 +69,7 @@ The **finish_report** output shows how many steps ran and which sigmas were used
 
 ### Prompt placement
 
-Use **auto_picture_alignment** below **Motion** on **WanH3 Wan Guidance**.
+Use **auto_prompt_header** below **Motion** on **WanH3 Wan Guidance**.
 
 - **On** (default) — Supply the H3 prompt body. Wan Guidance adds the [MiniMax base guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md) alignment line for the enabled pictures, followed by one blank line and your input. With both pictures disabled, your input passes through unchanged.
 - **Off** — Supply your complete H3 prompt, including any alignment line. The node passes the exact string to H3, preserving line breaks and spacing. The selected pictures, anchor safeguards and motion guidance still apply. If you change the pictures or duration, update any manual alignment line to match.

@@ -42,7 +42,7 @@ class PackageTests(unittest.TestCase):
         )
         self.assertEqual(classes[PREPARE].RETURN_TYPES[0], WIRE)
         self.assertEqual(classes[GUIDE].INPUT_TYPES()["required"]["references"][0], WIRE)
-        toggle = classes[GUIDE].INPUT_TYPES()["optional"]["auto_picture_alignment"]
+        toggle = classes[GUIDE].INPUT_TYPES()["optional"]["auto_prompt_header"]
         self.assertEqual(toggle[0], "BOOLEAN")
         self.assertIs(toggle[1]["default"], True)
         for key, cls in classes.items():

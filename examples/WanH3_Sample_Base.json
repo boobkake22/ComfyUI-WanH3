@@ -1452,7 +1452,7 @@
     {
       "id": 48,
       "type": "StringFormat",
-      "title": "H3   /   Prompt body   ·   Picture alignment on by default",
+      "title": "H3   /   Prompt body   ·   Auto prompt header on by default",
       "pos": [
         505,
         555
