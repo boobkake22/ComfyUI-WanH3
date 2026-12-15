@@ -1,4 +1,4 @@
-"""Check the ComfyUI entry point and the two published workflow examples."""
+"""Check the ComfyUI entry point and bundled workflow examples."""
 
 import importlib.util
 import json
@@ -59,25 +59,62 @@ class PackageTests(unittest.TestCase):
     def test_published_workflows(self):
         for filename in ("WanH3_Sample.json", "WanH3_Sample_Base.json"):
             with self.subTest(workflow=filename):
-                self.check_graph(json.loads((ROOT / "examples" / filename).read_text(encoding="utf-8")))
+                graph = json.loads((ROOT / "examples" / filename).read_text(encoding="utf-8"))
+                custom = [
+                    n["type"]
+                    for n in graph["nodes"]
+                    if n["type"] != "Note" and n["properties"].get("cnr_id") != "comfy-core"
+                ]
+                self.assertCountEqual(custom, [PREPARE, GUIDE])
+                self.check_graph(graph, DEFAULTS)
 
-    def check_graph(self, graph):
+    def test_yaw_workflow(self):
+        path = ROOT / "examples" / "YAW_WanH3_T2V_v0_52.json"
+        graph = json.loads(path.read_text(encoding="utf-8"))
+        nodes, source = self.check_graph(
+            graph,
+            {
+                PREPARE: ["Finished window", "High estimate"],
+                GUIDE: ["Native", "Semantic only", "H3 pace", True],
+            },
+        )
+
+        # Check the connected controls, since linked widgets can retain old values.
+        def upstream(node, name):
+            return nodes[source[node["id"], name][0]]
+
+        (planner,) = (n for n in nodes.values() if n["type"] == "SamplingPlanWan22")
+        self.assertEqual(upstream(planner, "acceleration")["widgets_values"], ["High + Low"])
+        self.assertEqual(upstream(planner, "step_budget")["widgets_values"], [7, 50])
+        (guide,) = (n for n in nodes.values() if n["type"] == GUIDE)
+        switch = upstream(upstream(guide, "sigmas"), "steps")
+        (turbo,) = (n for n in nodes.values() if n["type"] == "MiniMaxH3TurboLoRA")
+        self.assertEqual(turbo["mode"], 0)
+        self.assertEqual(upstream(switch, "input01")["mode"], 0)
+        self.assertEqual(int(upstream(switch, "input01")["widgets_values"][0]), 8)
+        self.assertEqual(int(upstream(switch, "input02")["widgets_values"][0]), 50)
+        for node in nodes.values():
+            for model in node["properties"].get("models", []):
+                self.assertEqual(model["name"], node["widgets_values"][0])
+                self.assertTrue(model["url"].endswith("/" + model["name"]))
+
+    def check_graph(self, graph, settings):
         nodes = {n["id"]: n for n in graph["nodes"]}
         self.assertEqual(len(nodes), len(graph["nodes"]))
-        custom = [
-            n for n in nodes.values() if n["type"] != "Note" and n["properties"].get("cnr_id") != "comfy-core"
-        ]
+        custom = [n for n in nodes.values() if n["type"] in settings]
         self.assertCountEqual([n["type"] for n in custom], [PREPARE, GUIDE])
         for n in custom:
             self.assertEqual(n["mode"], 0)
-            self.assertEqual(n["widgets_values"], DEFAULTS[n["type"]])
+            self.assertEqual(n["widgets_values"], settings[n["type"]])
 
         # Both socket lists must agree with the central link table in both directions.
         incoming, outgoing, source = [], [], {}
         for link, src, port, dst, slot, wire in graph["links"]:
             output = nodes[src]["outputs"][port]
             socket = nodes[dst]["inputs"][slot]
-            self.assertEqual(wire, output["type"])
+            # YAW's SimpleSwitch forwards the connected socket type through a wildcard.
+            if not (nodes[src]["type"] == "SimpleSwitch" and output["type"] == "*"):
+                self.assertEqual(wire, output["type"])
             self.assertTrue(socket["type"] == "*" or wire in socket["type"].split(","))
             incoming.append((link, dst, slot))
             outgoing.append((link, src, port))
@@ -115,3 +152,4 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(source[h3, "sigmas"], source[guide, "sigmas"])
         guider, _ = source[h3, "guider"]
         self.assertEqual(source[guider, "conditioning"], (guide, 0))
+        return nodes, source

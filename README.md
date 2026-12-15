@@ -21,12 +21,13 @@ Restart ComfyUI, refresh your browser and search for **WanH3**. If you used the 
 
 ### Pick an example
 
-Drag a JSON file from [examples](examples) into ComfyUI. Both examples work in the classic interface with core nodes and WanH3. Neither requires Sampling Planner or Nodes 2.0.
+Drag a JSON file from [examples](examples) into ComfyUI. The two WanH3 samples use only core nodes and WanH3 in the classic interface. Neither requires Sampling Planner or Nodes 2.0. The YAW example adds several custom node packs.
 
 | Workflow | When to use it |
 | --- | --- |
 | [WanH3 Sample Base](examples/WanH3_Sample_Base.json) | Start here for base Wan and H3, with no LoRA files required. |
 | [WanH3 Sample](examples/WanH3_Sample.json) | Compare three Wan schedules using the **choice** dropdown in group 09. Select the Lightx2v file in both loaders, even for Base Wan. ComfyUI checks the filenames at zero strength. |
+| [YAW WanH3 T2V v0.52](examples/YAW_WanH3_T2V_v0_52.json) | Advanced workflow with independent acceleration controls, resolution pickers, motion correction and 48 fps export. See [YAW setup](#yaw-setup) for the extra requirements. |
 
 Model weights are separate. Select the filenames you have installed in each loader.
 
@@ -35,14 +36,38 @@ Model weights are separate. Select the filenames you have installed in each load
 | `diffusion_models` | Wan 2.2 T2V A14B high and low noise experts | MiniMax H3 FL2VA |
 | `text_encoders` | UMT5 XXL | Qwen3-VL for MiniMax H3 |
 | `vae` | Wan 2.1 VAE | H3 video VAE and H3 audio VAE |
-| `loras` | Wan T2V Lightx2v for the selectable sample only | None |
+| `loras` | Wan T2V Lightx2v for the selectable sample and YAW | Larry Turbo v4 for YAW |
 
-### First run
+### First run with the WanH3 samples
 
 1. In **01 · Prompts and setup**, describe the composition for Wan. Give H3 the action, dialogue and sounds in the order they should happen. Leave **auto_prompt_header** on for the examples.
 2. In the gold **02** group, start with a **Finished window** opening, **One low step** closing, **Semantic only** at both ends and **H3 pace**. Queue the workflow.
 3. Compare the silent draft, the two prepared pictures and the H3 video with sound. The samples save both videos under `output/WanH3`. The draft preview shows the high expert's estimate, before any finishing.
 4. To match the opening more closely, change only **Opening adherence** to **Native** and queue again. ComfyUI can reuse the prepared references while they remain cached.
+
+### YAW setup
+
+[YAW v0.52](examples/YAW_WanH3_T2V_v0_52.json) opens on a five-second portrait shot. Wan drafts at 816 × 1104 and finishes only the opening window. H3 uses **Native** for the opening, **Semantic only** for the closing estimate and **H3 pace** at 832 × 1120. Both seeds start on random. Fix both seeds before comparing settings.
+
+| Model | Accelerated | Without acceleration |
+| --- | --- | --- |
+| Wan 2.2 | **High + Low** uses a 7-step budget with Lightx2v | Choose **None** in **lightx2/ning Selector** for a 50-step budget split between the two experts. Only the opening window uses the low steps with the saved finish settings. |
+| H3 FL2VA | **Toggle Turbo** enables 8 Euler steps with Larry Turbo v4 at 0.7 | Turn off **Toggle Turbo** to use 50 Euler steps. |
+
+Both accelerators are on when you open the workflow. Use **Interpolation Method** to switch between 48 fps with RIFE and 24 fps without it. This changes the frame rate and interpolation together.
+
+<details>
+<summary>Additional node packs and files for YAW</summary>
+
+Use ComfyUI Manager to identify missing nodes. The workflow references these packs in addition to WanH3.
+
+- **Planning and controls** — [Sampling Planner](https://github.com/boobkake22/ComfyUI-SamplingPlanner), [Wan Resolutions](https://github.com/boobkake22/ComfyUI-WanResolutions), [Simple Switch](https://github.com/boobkake22/ComfyUI-SimpleSwitch), [rgthree](https://github.com/rgthree/rgthree-comfy), [ComfyLiterals](https://github.com/M1kep/ComfyLiterals), [mxToolkit](https://github.com/Smirnov75/ComfyUI-mxToolkit), [Custom Scripts](https://github.com/pythongosssss/ComfyUI-Custom-Scripts), [Easy Use](https://github.com/yolain/ComfyUI-Easy-Use) and [RES4LYF](https://github.com/ClownsharkBatwing/RES4LYF).
+- **Sampling and previews** — [KJNodes](https://github.com/kijai/ComfyUI-KJNodes) and [MiniMax H3 Turbo](https://github.com/Larryvrh/ComfyUI-MiniMax-H3-Turbo). The saved graph uses SageAttention and the H3 preview decoder `models/vae_approx/taeh3.safetensors`.
+- **Post-processing and export** — [H3 Motion Correction](https://github.com/clayton-grey/ComfyUI-H3MotionCorrection), [Frame Interpolation](https://github.com/Fannovel16/ComfyUI-Frame-Interpolation) with `rife47.pth`, [Film Grain](https://github.com/boobkake22/ComfyUI-FilmGrainLTXV) and [Video Helper Suite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite) with FFmpeg. [Color Correct GPU](https://github.com/boobkake22/ComfyUI-ColorCorrectGPU) and [Quick Watermark](https://github.com/boobkake22/ComfyUI-QuickWatermark) start bypassed.
+
+The YAW LoRA loaders select `lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf16.safetensors` and `minimax_h3_turbo_v4_step600_ema.safetensors` under `models/loras`.
+
+</details>
 
 ## How much should Wan finish?
 
@@ -103,7 +128,7 @@ In the selectable sample, use **Wan / Choose schedule** in group 09. Leave the o
 | Lightx2v high only | 5 | 14 | 8 | 1 / 3.5 | 1 / off |
 | Lightx2v both | 5 | 3 | 8 | 1 / 1 | 1 / 1.35 |
 
-The selectable sample uses `lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf16.safetensors`. Both examples run H3 without Turbo at 40 Euler steps. H3 settings are independent of the Wan schedule.
+The selectable sample uses `lightx2v_T2V_14B_cfg_step_distill_v2_lora_rank256_bf16.safetensors`. Both WanH3 samples run H3 without Turbo at 40 Euler steps. YAW uses Sampling Planner and the independent budgets described in [YAW setup](#yaw-setup).
 
 ## Add WanH3 to your own workflow
 
